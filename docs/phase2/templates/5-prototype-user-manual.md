@@ -1,133 +1,69 @@
 # Template: 5. Functional Prototype + User Manual
 
-Part of the presentation and prototype grade (30%)
+Owner: Justus Jones · Part of the presentation and prototype grade (30%) · Follow `phase2rule.md` Part 3 §5 and §6.
 
-## What the spec and FAQ ask for
+## Deadlines
 
-- The prototype must run, and be functional in some way, even if it's incomplete.
-- It must address at least some aspects of each of the 4 TO-BE scenarios. It doesn't need to be fully functional.
-- Preferred format, in order: a real phone app > a phone app in a desktop simulator > a desktop or web app.
-- It should not be UI-only. Some backend logic or simulation has to happen.
-- Document every assumption (e.g. "beacons are simulated").
-- Vibe coding is allowed and encouraged. Give the AI our requirements and understanding, not just "build a navigation app".
-- It comes with a refined user manual, updated from the Phase I manual (v1.1).
+- **Fri, Dec 11, 2:20 PM: the demo meeting. The prototype grade is decided there.**
+- Thu, Dec 10: the prototype is finished and tested on the demo phone. After that, only bug fixes.
+- Sun, Dec 13: user manual v2, matching what the demo showed.
 
-## Decide first (newlist.md)
+## What it must be
 
-- Platform: Q8
-- Location method: Q9
-- Demo scope: Q10
-- Which new sensors to demo: Q1 and Q2
+- It runs, and has real logic or simulation behind it, not just screens.
+- It shows each of the 4 scenarios live, and each scenario shows its own function.
+- Every simulated part is written down.
 
-## Suggested design
+## Build it like this
 
-- A building map stored as a graph: nodes are beacons (rooms, junctions, elevators, stairs), and edges are hallway segments with a length, turn direction, obstacles, closed or open, and tags (busy, stairs).
-- A route engine: up to 3 routes, ranked by mode.
-  - Fast: least time, at 5 s per turn and 60 s per elevator wait
-  - Safe: no stairs, avoids obstacle segments
-  - Comfortable: fewest turns, avoids busy areas, at most 25% extra time
-- A guidance loop: speaks each leg ("Walk about 20 steps, then turn left"), warns 5 steps before a turn, says "Stop. Turn left now", and announces arrival.
-- A simulator or tester panel, with buttons for:
-  - next beacon
-  - go off route
-  - block this hallway
-  - change floor
-  - lose signal
-  - trigger a fall (or use the real accelerometer)
-- Voice input, with gestures and buttons as a backup. Spoken output, plus vibration.
-- Fake contacts (Bella as caretaker). The help text can be simulated (shown on screen or in a log) if real SMS isn't possible.
+- A mobile web app in plain HTML, CSS, and JavaScript, on GitHub Pages (free, with the HTTPS that the microphone and motion sensors need). On a free account, Pages needs a public repo.
+- No framework, no backend, and no API keys.
+- Demo it in Chrome on Android. On an iPhone, there's no vibration: show an on-screen buzz instead.
+- Files:
+  ```
+  prototype/
+    index.html   screens + tester panel
+    style.css    large text, high contrast
+    app.js       guidance, voice, vibration, sensors
+    map.js       building graph (Spark, TFLO, cafeteria)
+    README.md    how to open it, what is simulated
+  ```
+- **Map:** nodes are beacons (rooms, junctions, elevators, stairs, exits). Edges are hallways, with a length, a turn, and tags (busy, stairs, closed).
+- **Routes:**
+  - Fast: least time
+  - Safe: no stairs, and avoids obstacles
+  - Comfortable: avoids busy areas, with at most 25% extra time
+  - Evacuation (FR14): the nearest exit, never the elevator
+- **Guidance:** speaks each leg ("Walk ahead 10 steps, then turn left"), warns 5 steps before a turn, and gives a long buzz on arrival.
+- **Browser features:**
+  - speechSynthesis and SpeechRecognition (voice)
+  - DeviceMotion (fall = a hard shake)
+  - Microphone loudness for 3 s or more (fire alarm)
+  - navigator.vibrate (buzz patterns)
+- **Tester panel:**
+  - Scenario buttons, "Start S1" to "Start S4", each starting its scenario in one tap
+  - Event buttons: next beacon, go off route, block this hallway, change floor, lose signal, trigger a fall, and simulate a fire alarm
+- A button for every voice command, as a backup.
+- The help text is shown on screen (building, floor, nearest room, time, Bella). It is not really sent.
+- The HIPAA disclaimer is on the first screen.
+- Use the commands, buzz patterns, and timings from phase2rule.md Part 2, plus the Phase I commands in the user manual v1.1.
 
-## Behavior to keep (from Phase I)
+## What each scenario must show
 
-Voice commands
-- "Take me to ___" / "I'm heading to ___"
-- "Start from ___"
-- "Yes" / "No"
-- "1", "2", "3"
-- "Where am I?"
-- "Repeat"
-- "This way is blocked"
-- "Help"
-- "Cancel"
-- "Louder" / "Quieter"
-- "Speak faster" / "Speak slower"
-- "Instructions every ___ seconds"
-- "Fast mode" / "Safe mode" / "Comfortable mode"
-- "Lead me to ___ via elevator"
+From the Phase I TO-BE scenarios, plus Phase II:
 
-Gestures
-- Tap anywhere: talk
-- Double-tap: yes, or repeat
-- Two-finger double-tap: Where am I
-- Two-finger hold for 2 s: Help
-- On the off-route screen, tap the top or bottom half: option 1 or 2
+| Scenario | The demo shows |
+|---|---|
+| S1 Stevie: basic step-by-step guidance | Enter or say the start and the destination → "Walk ahead 10 steps, then turn left" with the 5-step warning → "Stop" / "Continue" (FR15) → arrival with a long buzz |
+| S2 Alfred: off-route recovery and emergency | "This way is blocked" → a new path. Missed beacon → "You may be off route" → guided back to Spark 233. "Help", or a shake (fall) → 30 s countdown → the SMS to Bella with his location on screen → campus police offered |
+| S3 Mark: multiple floors by elevator | "THEIA, lead me to TFLO 131 via elevator" (from TFLO 239) → audio cues to the elevator → a buzz on arrival → on floor 1 the map switches → guidance continues |
+| S4 Elena: settings and modes | "I'm heading to lunch at the cafeteria" + double-tap to confirm → "THEIA, louder", "instructions every 10 seconds", each confirmed aloud → the route avoids the busy main lobby → the caretaker's emergency contacts stay locked |
+| New: fire alarm (FR14) | A loud sound, or the tester button → strong buzz, "Do not use the elevator" → route to the exit, or to the stairwell landing if "no stairs" is set → caretaker text on screen → "Cancel" returns to the route |
 
-Vibrations
-- 1 short buzz: turn now, a confirmation, or arrived at the elevator
-- 1 long buzz: arrived
-- 3 buzzes: off route
-- Strong continuous buzz: Help or fall check
+Vibe-coding tip: give the AI phase2rule.md Parts 1–2 and this table as the spec. Build one scenario at a time, and test each one on the phone. Log your prompts in your AI log.
 
-Timings
-- 5-step warnings before turns and obstacles
-- 10 s route auto-pick
-- Off route = an unexpected beacon, or the expected beacon is 30 s late
-- 2 minutes of failed recovery, then ask to text the caretaker
-- Help with no answer for 10 s: auto-text
-- Fall: "Are you OK? I will text Bella in 30 seconds. Say Cancel to stop."
-- Caretaker gets 2 minutes, then THEIA offers campus police
-- Detour within 3 s
-- "Location unknown" after 10 s without a beacon
-- Default step length 0.7 m
+## User Manual v2
 
-Settings
-- User settings: volume, speech rate (0.5×–2×), instruction interval (5–30 s, or turns only), vibration strength (off/low/high), mode
-- Caretaker settings, behind a PIN: emergency contacts, fall detection, default mode, "no stairs"
-
-Help text contents
-- Building, floor, nearest room, the last update time, and a map link
-
-## What each scenario must show (minimum)
-
-- S1 Stevie: "Take me to Spark 233" → confirm → spoken steps with the 5-step turn warning → arrival with a long buzz
-- S2 Alfred (top priority): "This way is blocked" → detour. Missed beacon → 3 buzzes → "Say 1 to find a new route, or 2 to go back to Spark 233". "Help" → help options → auto-text to Bella with the location. Fall → 30-second countdown.
-- S3 Mark: "Lead me to TFLO 131 via elevator" (from TFLO 239) → buzz at the elevator, "Call button on your right. Go to floor 1" → floor confirmed → map switches → guidance continues
-- S4 Elena: "I'm heading to lunch at the cafeteria" → "THEIA, louder" and "instructions every 10 seconds" confirmed aloud → Comfortable route avoids the main lobby → the caretaker PIN keeps the contacts locked
-- New: at least one Phase II sensor or safety feature (from newlist.md)
-
-## Vibe-coding tips
-
-- Paste in the behavior list above, plus the agreed new features, as the AI's spec.
-- Ask for the simulator panel explicitly, so the demo can run anywhere.
-- Build one scenario at a time, and test it on a phone after each one.
-- Log your prompts and what you rejected in your AI log.
-- Never commit API keys.
-
-## User manual v2 (update from v1.1)
-
-- Keep the Phase I sections:
-  1. About THEIA
-  2. First-time setup (caretaker)
-  3. Basic controls
-  4. Going to a room (S1)
-  5. Changing floors by elevator (S3)
-  6. If you are lost or need help (S2)
-  7. Settings and navigation modes (S4)
-  8. Quick reference
-  9. Limitations
-- Add:
-  - How to install and run the prototype
-  - The new sensor and safety features
-  - The tester or simulator panel (for the demo)
-  - The HIPAA disclaimer (agreed text in newlist.md, Q5)
-- Style: written to be read aloud by a screen reader. Use numbered steps, never "look at the screen", and say what the user will hear or feel at each step.
-- Export to PDF.
-
-## Done when
-
-- [ ] It runs (on a phone, if possible), and can be shown over Zoom
-- [ ] Each of S1–S4 works at least at the minimum above
-- [ ] At least one new Phase II sensor or safety feature works
-- [ ] A list of assumptions and simulated parts is written
-- [ ] The code (or a link to it) and run instructions are in the repo
-- [ ] User manual v2 PDF
+- Keep the v1.1 sections, and add: how to open the prototype (the link, and the microphone and motion permissions), the fire alarm, Stop/Continue, the tester panel, the disclaimer, and the limits (simulated beacons; on an iPhone, no vibration).
+- Write it for a screen reader: numbered steps, never "look at the screen", and say what the user hears or feels at each step.
+- Save it as `5-UserManual.pdf`.

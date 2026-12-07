@@ -1,55 +1,42 @@
 # Template: 7. Repo + Submission
 
-Owner: Zichuo Wang
+Owner: Zichuo Wang · Follow `phase2rule.md`.
 
-## What the submission page asks for
+## What to do
 
-- One submission per team.
-- Keep all files in a "Phase II" folder in the git repository. Nothing is uploaded to Canvas.
-- If we wrote in Google Drive or OneDrive, add a README in the repo with links to those cloud locations.
-- On Canvas, submit only the repo URL and the commit hash.
-- From the Phase I feedback: the instructor prefers PDFs, which are easier to read in a browser.
+- One submission per team. All files go in a `Phase II/` folder in the repo. On Canvas, submit only the repo URL and the commit hash.
+- Repo: https://github.com/nemonto/cpts484-theia-ev
 
-## Repo: https://github.com/nemonto/cpts484-theia-ev
-
-Suggested layout (it mirrors Phase I)
+## Layout
 
 ```
-Phase II/                       final graded files only
-  README.md                     file index + links
-  Team_EV_Project_Plan_Phase2_Final.docx / .pdf
-  Team_EV_Process_Specification.docx / .pdf  (+ IDEF0 source files)
-  Team_EV_Vision.docx / .pdf
-  Team_EV_WRS_Phase2.docx / .pdf             (+ KAOS model source files)
-  Theia User Manual v2.docx / .pdf
-  Final Presentation.pptx / .pdf
-  prototype/                    code, or a link in README
-docs/phase2/                    working drafts, templates, newlist.md, AI logs
+Phase II/
+  README.md
+  1-ProjectPlan.pdf
+  2-ProcessSpecification.pdf   (+ IDEF0 source)
+  3-Vision.pdf
+  4-WRS.pdf                    (+ KAOS source)
+  5-UserManual.pdf
+  6-ScenarioReminder.pdf
+  prototype/                   code, or a link in README
+  AI-logs/                     one per member
+docs/phase2/                   drafts, templates, newlist.md, phase2rule.md
 ```
 
-## Phase II/README.md contents
+## README.md
 
-- Team roster, with each person's Phase II tasks
-- A deliverables table: work product, grade weight, file(s)
-- The prototype: platform, how to run it, and the code location; the demo recording link, if there is one
-- Links to any Google Drive or OneDrive documents
-- Model source files: the KAOS and IDEF0 files, and which tool opens them
+- The roster and each person's tasks
+- The deliverables table
+- The prototype's link and how to open it on a phone
+- Links to cloud documents
+- Which tools open the KAOS and IDEF0 source files
 
-Also update the root README.md: add a Phase II section (submission date, a pointer to `Phase II/`, and the Phase II roles).
+## Steps
 
-## Submission steps
-
-1. Collect the final files and the PDFs from every owner.
-2. Check the file names, and that the PDFs open in a browser.
-3. Check for secrets (API keys or tokens in the prototype code or config files) before committing.
-4. Commit and push to main.
-5. Get the hash: `git rev-parse HEAD` (and `git rev-parse --short HEAD`).
-6. Submit the repo URL and the full commit hash on Canvas.
-7. If anything is committed after that, submit the new hash again (Phase I lesson).
-
-## Done when
-
-- [ ] Every deliverable is in `Phase II/`, with a PDF
-- [ ] The README has the index, the links, and the prototype run instructions
-- [ ] No secrets are in the repo
-- [ ] The URL and hash are submitted on Canvas by Sun, Dec 13
+1. By Dec 10: the prototype code is pushed, and the GitHub Pages link works.
+2. Collect the PDFs, and check the file names.
+3. Check that there are no secrets in the repo.
+4. Push to main.
+5. Run `git rev-parse HEAD`.
+6. Submit the URL and the hash on Canvas by **Sun, Dec 13**.
+7. If anything is committed after that, submit the new hash again.

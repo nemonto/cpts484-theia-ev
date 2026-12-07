@@ -1,74 +1,43 @@
 # Template: 4A. WRS Issues (§2)
 
-Part of the WRS (grade weight 30%)
+Owner: James Zuniga · Part of the WRS (30%) · Follow `phase2rule.md`. Every decision matches its Part 1.
 
-## What's asked
+## What to do
 
-- As in Phase I: discuss the issues (incompleteness, inconsistency, ambiguity, redundancy, unsoundness) found in this second round of analysis, and for each one give the options considered, the tradeoffs, and the decision.
-- The issues must cover the new Phase II definition: safety, technical feasibility, maximal use of sensors, and HIPAA.
-- From the Phase I feedback: find more issues, especially missing requirements the definition never states. Go beyond one issue per definition item.
-- Keep all 18 Phase I issues. Update them only if a Phase II decision changes them.
+- Keep the 18 Phase I issues, and add new ones.
+- The instructor's Phase I feedback: find more issues, especially missing requirements, and more than one issue per definition item.
+- Put the new issues in §2.1–§2.3. Put the issues about the four Phase II changes in a new §2.4. Move the summary to §2.5.
+- The IDs continue the Phase I numbering: DI6+, FRI7+, NFRI8+.
 
-## Where it goes
+## Format (same as Phase I)
 
-- §2.1 Domain / Stakeholders / Objectives (DI), §2.2 Functional (FRI), §2.3 Non-functional (NFRI): add new issues to these.
-- New §2.4 "Issues with the Phase II changes to the Preliminary Definition", for the four new items.
-- The Summary of Issues moves to §2.5, with updated counts.
-- New IDs continue the Phase I numbering: DI6+, FRI7+, NFRI8+. For the §2.4 issues, use a new prefix such as PII1+ (agree on it with 4D).
-
-## Issue format (the same as Phase I)
-
-- Original statement: a quote from the Preliminary Definition, the Masterlist, or Project Specification II §II. For missing requirements, write "Not stated" and name the related statement.
+- Original statement (or "Not stated" for a missing requirement)
 - Classification: Ambiguous / Incomplete / Inconsistent / Redundant / Unsound
-- Issue: what's wrong, in 2–4 sentences
-- Options: 2 or 3 real choices
-- Decision: one option
-- Rationale: why, including the tradeoff
-- Satisfied by: the IDs that resolve it (fill in with 4B and 4C)
+- Issue: 2–4 sentences
+- Options: 2–3
+- Decision
+- Rationale
+- Satisfied by: FR/NFR IDs
 
-## Phase I issues (keep these; revise them if Phase II changes them)
+## Revise (keep the old decision, and add the new one)
 
-- DI1 Stakeholder roles, DI2 Connected buildings, DI3 Destinations inside shared spaces, DI4 Navigating between floors, DI5 "Use as many sensors as possible"
-- FRI1 Next action from schedule or habit, FRI2 Emergency calls when location is lost, FRI3 Distance and direction instructions, FRI4 Detecting obstacles, FRI5 Presenting route options, FRI6 Missing "Where am I?"
-- NFRI1 "Ubiquitous", NFRI2 "Fastest route", NFRI3 Safe, fast, and comfortable, NFRI4 Who customizes the app, NFRI5 Alerting nearby pedestrians, NFRI6 "Usable for blind people", NFRI7 "Easily extensible"
+- **DI5 Sensors:** use the sensor table in phase2rule.md Part 1.3.
+- **FRI4 Camera:** reading a sign on request (FR17); always-on detection is a later release.
+- **FRI1 Habit learning and NFRI5 Alerting pedestrians:** both stay out, now for privacy reasons (NFR8).
 
-These are likely to change because of Phase II:
-- DI5 and FRI4: Phase I limited the sensors and rejected camera obstacle detection. "Maximal use of sensors" reopens both. Write it up as "Revised in Phase II": keep the old decision visible, and add the new decision with its reason (newlist.md, Q1 and Q2).
-- FRI1 and NFRI5: Phase I said these "can be revisited in Phase II" (newlist.md, Q7).
+## New issues you must write
 
-## Starter ideas for new issues (check each one, and keep the real ones)
+| Topic | Decision |
+|---|---|
+| "Safety" is vague; fire evacuation is missing | FR14 |
+| "Maximal use of sensors" can't be tested, and drains the battery | Sensor table; the deferred sensors each get a reason |
+| Help texts on iPhone (no silent texts), and with no signal | Phone SMS, no server (NFR9) |
+| "HIPPA" (the spec's misspelling): THEIA isn't a covered entity, and student records fall under FERPA | Disclaimer plus on-phone safeguards (NFR8) |
+| Low battery during a trip | FR16 |
+| "Feasible" on which phones? | NFR9 |
+| Guidance can't be paused | FR15 |
+| The camera needs hands that are busy with a cane or a dog | Camera on request only (FR17) |
 
-Phase II items
-- "Maximal utilization of sensors": Ambiguous and Unsound. "Maximal" isn't testable; running every sensor drains the battery and raises privacy issues; most phones have no temperature sensor.
-- "Safety": Ambiguous. Safety of what? Navigation errors, falls, fire evacuation, data?
-- "Technical feasibility": Incomplete. Feasible on which phones, with which campus infrastructure?
-- "Abide by the HIPPA policies": Unsound or Ambiguous. THEIA is probably not a HIPAA covered entity, and student records are usually under FERPA. Note that the spec spells it "HIPPA".
-- Sensor conflicts: Inconsistent. The camera needs the phone held up, but the hands are busy with a cane or dog.
+If you want more, possible issues are: an elevator out of service, a dead beacon, an out-of-date map, a lost phone, a phone call interrupting guidance, and door details. Their decisions should reuse an existing FR or defer to a later release. Don't add new features.
 
-Missing requirements (Incomplete)
-- Low battery and phone shutdown during a trip
-- Fire alarm or evacuation (elevators unusable)
-- Elevator out of service
-- A beacon that is dead or moved, or a map that is out of date
-- Location and health data: what is stored, for how long, and who can see it
-- Consent before sharing location with a caretaker
-- Help texts and calls on iPhone (no silent texts) and with no data or cellular signal
-- A phone call or other audio interrupting guidance
-- Door details (which side, push or pull, automatic doors)
-- Choosing an accessible or all-gender restroom
-- A remote caretaker changing settings
-- A lost or stolen phone (PIN, data on the device)
-- Tools for accessibility staff to edit maps and closures
-- How requirements will be tested with real blind users
-
-More than one issue per definition item
-- Go through every statement of the Preliminary Definition. Any statement with only one issue so far (e.g. "the caretaker comes to help", "use voice recognition", "customizable to every user") gets a second look: what's missing, what could conflict, what can't be tested?
-
-## Done when
-
-- [ ] Every Phase II item (safety, feasibility, sensors, HIPAA) has at least one issue
-- [ ] There are clearly more issues than in Phase I, including missing-requirement issues
-- [ ] Every issue has options, a decision, and a rationale
-- [ ] Revised Phase I issues show both the old and the new decision
-- [ ] The Summary of Issues counts are updated
-- [ ] The "Satisfied by" IDs are checked with 4B and 4C
+Send the finished issues to 4D.

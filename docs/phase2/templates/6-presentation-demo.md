@@ -1,48 +1,48 @@
-# Template: 6. Final Presentation + Demo
+# Template: 6. Demo Meeting with the Instructor
 
-Part of the presentation and prototype grade (30%). Over Zoom during dead week (Dec 7–11). Everyone attends.
+Owner: Justus Jones · Part of the presentation and prototype grade (30%) · Everyone attends · Follow `phase2rule.md` Part 3 §6.
 
-## What the spec and FAQ ask for
+## What the instructor asked for
 
-There are two parts:
-1. A brief slide presentation that recaps the TO-BE scenarios from Phase I (revised based on the instructor's feedback), and assesses how well the prototype handles each one.
-2. A demo of the "somewhat" functioning prototype. The expectation is that it can do "something" for each TO-BE scenario.
+- A 20-minute Zoom meeting on **Fri, Dec 11, at 2:20 PM**, with a **live demo**. The prototype grade is decided in this meeting.
+- Slides are not required. Start with a short reminder of our 4 AS-IS/TO-BE pairs.
+- Show that the prototype addresses some part of each of the 4 scenarios.
+- The 4 scenarios must be clearly different: different functions, and different users.
 
-The Phase I feedback on the scenarios was "Very good", so keep the four pairs and update them only for the new Phase II features.
+## Scenario reminder (about 3 minutes, one slide or one page)
 
-## Suggested slide outline
+From the Phase I slides (`Theia-AS-IS_and_TO-BE_v2.1 Final`):
 
-1. Title: Project THEIA, Team EV, and all five member names
-2. What changed since Phase I: one slide on safety, feasibility, sensors, and HIPAA, and what we added
-3. Prototype overview: the platform, what is real, and what is simulated (e.g. beacons)
-4–7. One slide per scenario. Each one has:
-   - Feature and user group
-   - The TO-BE recap (3 bullets)
-   - Assessment: works / partly / simulated / not done, each with one line
-8. Top-priority scenario (S2) in more depth: the what-if cases and which ones the prototype handles
-9. Limitations and next steps (what a real release would need)
-10. Q&A
+| # | Function / users | AS-IS | TO-BE |
+|---|---|---|---|
+| S1 | Basic step-by-step guidance / primary user (Stevie) | No distance cues, so he turns too early, hits the corridor corner, and is injured | THEIA asks for the start and the destination, then gives the cadence: "Walk ahead 10 steps, then turn left" |
+| S2 | Off-route recovery + emergency help / user (Alfred), caretaker (Bella), campus police | Barricades block his path. He gets lost, and can only say "somewhere on the 3rd floor", so Bella searches the whole floor | "This way is blocked" → an alternate path. A missed beacon → "may be off route" → back to Spark 233. "Help", or a fall → an SMS with his exact location to Bella → campus police offered |
+| S3 | Multi-floor navigation by elevator / primary user (Mark) | He can't take the stairs carrying heavy equipment. He makes 3 wrong turns looking for the elevator, and arrives 10 minutes late | "Lead me to TFLO 131 via elevator" → audio cues to the elevator, a buzz on arrival → on floor 1 the map switches, and guidance continues |
+| S4 | Personal settings + navigation modes / user (Elena), caretaker | A rigid 3-second interval is drowned out by noise, and only her caretaker can change the settings | "I'm heading to lunch at the cafeteria" → "louder", "instructions every 10 seconds", confirmed aloud → the route avoids the busy lobby → her contacts stay locked |
 
-## Scenarios to recap
+Add one line for what's new in Phase II: the fire alarm evacuation (FR14) and Stop/Continue (FR15).
 
-- S1 Stevie: basic step-by-step guidance (primary user). "Walk ahead 10 steps, then turn left", so he no longer turns too early.
-- S2 Alfred: off-route recovery and emergency escalation (primary user, caretaker Bella, campus police). Top priority. "This way is blocked" gives a detour; a missed beacon gives "may be off route"; then a reroute or going back to Spark 233; "Help" or an unresponsive fall sends a text to Bella with his location; campus police are offered.
-- S3 Mark: multi-floor navigation by elevator (primary user). "THEIA, lead me to TFLO 131 via elevator"; audio guides him to the elevator, with a buzz on arrival; the floor map switches on floor 1.
-- S4 Elena: personal settings and navigation modes (primary user, caretaker). "I'm heading to lunch at the cafeteria"; "THEIA, louder" and "instructions every 10 seconds"; the route avoids the busy main lobby; the caretaker's emergency contacts stay locked.
+## Agenda (20 minutes)
 
-Add a Phase II line to each scenario where a new feature fits, e.g. a camera sign check for Stevie, a barometer floor check for Mark, or real accelerometer fall detection for Alfred.
+| Time | What | Who |
+|---|---|---|
+| 0–3 | Scenario reminder | |
+| 3–6 | S1 | |
+| 6–10 | S2 (top priority) | |
+| 10–13 | S3 | |
+| 13–16 | S4 | |
+| 16–17 | Fire alarm (FR14) | |
+| 17–20 | Questions | everyone |
 
-## Demo plan
+For each demo: say who the user is and which function it shows, tap "Start Sn", run the steps from the scenario table in the 5 template, and say what is real and what is simulated.
 
-- Run the demo in the same order as the scenario slides. Write a short script per scenario: what to say or tap, and what the audience should hear or see.
-- Test sharing the phone screen in Zoom beforehand (screen mirroring, or a camera pointed at the phone). Make sure the phone's audio is heard over Zoom.
-- Record a backup video of the full demo in case the live demo fails.
-- Rehearse once with the full team, and time it (confirm the time limit with the instructor).
-- Decide who presents which slide and who drives the demo.
+## Before the meeting
 
-## Done when
+- The prototype is frozen on Dec 10.
+- Test the Zoom setup: the phone screen must be visible, and the phone audio must be heard.
+- Do one timed rehearsal.
+- Decide the roles: who speaks, who uses the phone, and who uses the tester panel.
+- Make a backup recording.
+- Charge the phone, and silence its notifications.
 
-- [ ] Slides cover the four TO-BE scenarios, with an honest assessment of each
-- [ ] The demo script is written, and the demo has been rehearsed once
-- [ ] The backup recording is made
-- [ ] The slides (.pptx and PDF) are in the repo
+After the meeting, post in Discord what worked, for 3, 4D, and 5. Save the scenario reminder as `6-ScenarioReminder.pdf`.
