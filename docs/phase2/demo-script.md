@@ -58,6 +58,8 @@ Do:
 
 Line to say: "On a real phone the fall check uses the accelerometer: a hard impact starts the same countdown."
 
+Line to say, with the help screen up: "Notice none of these options are buttons. THEIA's users are blind, so a hand brushing the screen can't call campus police or cancel a fall alert. A tap only starts listening, and you answer by voice."
+
 ## S3 Mark: elevator (1.5 minutes)
 
 Recap:
@@ -84,7 +86,7 @@ Do:
 2. They hear two routes. Route 2 is named "through TFLO main lobby, a busy area". Say "1".
 3. While she walks: "THEIA, louder" ("Volume 90 percent") and "Instructions every 10 seconds" (confirmed aloud, then reminders every 10 seconds).
 4. Say "Remove Bella from my contacts". THEIA refuses: the contacts are locked with the caretaker's PIN.
-5. Click the settings button (sliders, top right of the phone) to show Screen 5. The caretaker fields are greyed out. Type 1234, click Unlock, and they become editable. Scroll down to the HIPAA disclaimer at the bottom, then click Done, which locks the caretaker settings again.
+5. Click the button that looks like sliders (top right of the phone) once. THEIA says "To open settings, hold this button for 2 seconds…". Then hold the mouse down on it for 2 seconds. It fills in yellow-green and Screen 5 opens. If holding feels awkward live, click "Open settings" in What the user says instead. The caretaker fields are greyed out. Type 1234, click Unlock, and they become editable. Scroll down to the HIPAA disclaimer at the bottom, then click Done, which locks the caretaker settings again.
 
 ## Phase II safety features (1 minute)
 

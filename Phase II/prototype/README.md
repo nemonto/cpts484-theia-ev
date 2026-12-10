@@ -31,11 +31,18 @@ The screen backs up the voice for low-vision users and for anyone watching. Each
 
 - **Navigation:** the big number counts the steps left, the arrow above it is the next turn, and the bar under it fills as you walk.
 - **The band** across the screen says what to do now. Its colour is the state: yellow-green while guiding, silver when stopped or the location is unknown, white while listening, red during a fire evacuation.
-- **Off route** (Phase I Screen 3): the screen splits in two. The top half is option 1, the bottom half is option 2.
-- **Help and the fall check** (Screen 4): the whole screen turns red, with a large button for each answer.
+- **Off route** (Phase I Screen 3): the screen splits in two. The top half shows option 1, the bottom half option 2.
+- **Help and the fall check** (Screen 4): the whole screen turns red and lists what you can say.
 - **Under the band:** the last thing THEIA said.
-- **Settings** (Screen 5): the sliders button at the top right.
-- Route choices, help answers, and the off-route halves can be tapped as well as spoken.
+- **Settings** (Screen 5): hold the sliders button at the top right for 2 seconds, or say "open settings". It fills in yellow-green while you hold it, and sliding your finger off cancels. A quick tap only tells you how.
+
+### Why nothing on the screen can be tapped by accident
+
+The whole phone is one big **Talk to THEIA** button. Route choices, help answers, and the off-route halves show what you can say; you answer by voice. A stray touch can only start listening. It can never pick a route, call campus police, or cancel a fall alert.
+
+This changes Phase I's off-route screen, where tapping the top or bottom half chose the option. We made the change because THEIA's users are blind, and a hand brushing the glass would otherwise answer for them.
+
+**Screen readers (VoiceOver, TalkBack).** Most blind users have one on. Touching the screen then reads "Talk to THEIA", and double-tapping starts listening, as in any app. The screen reader keeps double-tap and two-finger gestures for itself, and a web page can't take them back. With a screen reader on, say "yes", "repeat", "where am I", and "help" instead of using those gestures.
 
 ## Using the tester panel
 
@@ -62,14 +69,14 @@ Each one starts by loading its preset. The lines in quotes are what the user say
 
 **S2 Alfred: off route and emergency help (top priority).**
 1. "Take me to the Spark elevator", "Yes", "1".
-2. After "Passing Spark 233", press Miss next beacon. Three buzzes, then "Say 1 to find a new route, or 2 to go back to Spark 233." Say "2" (or tap the bottom half of the phone).
+2. After "Passing Spark 233", press Miss next beacon. Three buzzes, then "Say 1 to find a new route, or 2 to go back to Spark 233." Say "2".
 3. Back at Spark 233, THEIA asks to continue. Say "Yes", then "This way is blocked". THEIA reports the blockage and gives a detour within 2 seconds.
 4. Say "Help". If no one answers for 10 seconds, THEIA texts Bella the building, floor, nearest room, time, and a map link. "Text caretaker" sends it at once. Press No reply (2 min), then say "Yes" to call campus police.
 5. Press Fall: "Are you OK? I will text Bella in 30 seconds. Say Cancel to stop."
 
 **S3 Mark: elevator.** "Lead me to TFLO 131 via elevator", "Yes", "1". At the elevator: a short buzz and "The call button is on your right. Go to floor 1." Press "Doors open on floor 3" to show the wrong-floor warning, then "floor 1". THEIA confirms the floor, the map switches to floor 1, and guidance continues to "TFLO 131 is on your left."
 
-**S4 Elena: settings and modes.** Her caretaker set Comfortable mode. "I'm heading to lunch at the cafeteria", "Yes": route 1 skips the main lobby, and route 2 is named as going through it. During the walk, "THEIA, louder" and "Instructions every 10 seconds" are confirmed aloud. "Remove Bella from my contacts" is refused: contacts are caretaker settings behind the PIN. Open settings (the sliders button, top right) to see the settings screen; the demo PIN is 1234.
+**S4 Elena: settings and modes.** Her caretaker set Comfortable mode. "I'm heading to lunch at the cafeteria", "Yes": route 1 skips the main lobby, and route 2 is named as going through it. During the walk, "THEIA, louder" and "Instructions every 10 seconds" are confirmed aloud. "Remove Bella from my contacts" is refused: contacts are caretaker settings behind the PIN. Say "Open settings" (or hold the sliders button, top right, for 2 seconds) to see the settings screen; the demo PIN is 1234.
 
 **Phase II safety features:** fire alarm evacuation (stairs only, never the elevator), the "Stop" and "Continue" commands, fall detection with the phone's real accelerometer, the "Location unknown" warning, and the HIPAA disclaimer on the settings screen.
 

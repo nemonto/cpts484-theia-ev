@@ -35,11 +35,18 @@
   #phone.buzz { animation: buzz .09s linear 5; }
   @keyframes buzz { 50% { translate: 3px 0; } }
 
-  #phone > header { display: flex; align-items: center; gap: 12px; padding: 20px 20px 4px; }
+  /* The whole phone is one Talk button. Only the settings corner sits above it, so a stray tap can only start talking. */
+  #talk { position: absolute; inset: 0; z-index: 1; border: 0; background: none; border-radius: inherit; }
+  #phone #talk:focus-visible { outline-offset: -8px; }
+  #phone > header { position: relative; z-index: 2; pointer-events: none; display: flex; align-items: center; gap: 12px; padding: 20px 20px 4px; }
   .brand { font-size: 20px; font-weight: 800; letter-spacing: .1em; }
   #modeTag { margin-left: auto; font-size: 15px; color: var(--muted); }
-  #gear { width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--raise); display: grid; place-items: center; }
+  #gear { pointer-events: auto; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--raise); display: grid; place-items: center;
+    touch-action: none; -webkit-touch-callout: none; }
   #gear svg { width: 24px; height: 24px; }
+  /* Settings open after a 2-second hold; the button fills while it is held. */
+  #gear.holding { animation: hold 2s linear forwards; }
+  @keyframes hold { to { background: var(--vis); color: var(--black); } }
   #ctx { margin: 0; padding: 6px 20px 0; min-height: 30px; font-size: 18px; color: var(--muted); }
 
   #main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px 20px 26px; }
@@ -76,10 +83,8 @@
   #buzzLabel:not([hidden]) + #modeTag { display: none; }
 
   /* Choosing a route */
-  .routes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .routes button { width: 100%; display: flex; gap: 16px; align-items: flex-start; padding: 14px 16px; text-align: left;
-    background: var(--raise); border: 2px solid var(--line); border-radius: 14px; }
-  .routes button:hover { border-color: var(--vis); }
+  .routes { list-style: none; margin: 0; padding: 0; }
+  .routes li { display: flex; gap: 16px; align-items: flex-start; padding: 14px 0; border-top: 2px solid var(--line); }
   .routes b { font-size: 44px; line-height: .9; font-weight: 800; }
   .routes strong { display: block; font-size: 21px; }
   .routes em { display: block; font-style: normal; color: var(--muted); }
@@ -98,13 +103,13 @@
   #phone[data-state=help] #main, #phone[data-state=fall] #main { justify-content: flex-start; padding-top: 34px; }
   #phone[data-state=help] .big { font-size: 46px; }
   #phone[data-state=fall] .count { margin-top: 26px; }
-  .acts { display: grid; gap: 10px; margin-top: auto; }
-  .acts button { min-height: 60px; padding: 0 20px; border: 0; border-radius: 14px; background: #fff; color: var(--black);
-    font-size: 21px; font-weight: 800; text-align: left; }
-  .acts button:last-child:not(:first-child) { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+  /* Answers are shown, not tapped: a stray touch can't call campus police or cancel a fall alert. */
+  .say { margin-top: auto !important; font-size: 17px; font-weight: 700; }
+  .acts { list-style: none; margin: 6px 0 0; padding: 0; font-size: 26px; font-weight: 800; }
+  .acts li { padding: 10px 0; border-top: 2px solid rgb(255 255 255 / .35); }
 
   /* Settings (Phase I Screen 5) */
-  #settings { position: absolute; inset: 78px 0 0; overflow-y: auto; padding: 4px 20px 28px; background: var(--black); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  #settings { position: absolute; z-index: 3; inset: 78px 0 0; overflow-y: auto; padding: 4px 20px 28px; background: var(--black); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
   #settings h2 { display: flex; align-items: center; gap: 10px; margin: 26px 0 12px; font-size: 24px; }
   #settings h2:first-child { margin-top: 8px; }
   #lockState { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 15px; color: var(--muted); }
@@ -196,8 +201,9 @@
       <span class="brand">THEIA</span>
       <span id="buzzLabel" hidden></span>
       <span id="modeTag"></span>
-      <button id="gear" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+      <button id="gear" type="button" aria-label="Settings. Hold for 2 seconds, or say open settings."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
     </header>
+    <button id="talk" type="button" aria-label="Talk to THEIA" aria-describedby="ctx band"></button>
     <p id="ctx"></p>
     <div id="main"></div>
     <div id="band" aria-live="polite"></div>

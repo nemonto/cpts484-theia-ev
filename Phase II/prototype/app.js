@@ -13,7 +13,7 @@ const PRESETS = {
   S3: { user: 'Mark', here: 'tf239', mode: 'fast', label: 'S3 Mark: elevator',
     says: ['Lead me to TFLO 131 via elevator', 'Yes', '1', 'Where am I?'] },
   S4: { user: 'Elena', here: 'tf120', mode: 'comfortable', label: 'S4 Elena: settings + modes',
-    says: ["I'm heading to lunch at the cafeteria", 'Yes', '1', 'THEIA, louder', 'Instructions every 10 seconds', 'Remove Bella from my contacts', 'Fast mode'] },
+    says: ["I'm heading to lunch at the cafeteria", 'Yes', '1', 'THEIA, louder', 'Instructions every 10 seconds', 'Remove Bella from my contacts', 'Open settings', 'Fast mode'] },
 }
 const MODE_TEXT = {
   fast: 'I will take the route with the least walking time.',
@@ -135,16 +135,35 @@ phone.addEventListener('touchend', () => {
   }
   setTimeout(() => { ignoreClick = false }, 500)
 })
-phone.addEventListener('click', e => {
+// The whole phone is one Talk button (#talk). Answers on screen are shown, not tapped: you say them.
+$('talk').addEventListener('click', () => {
   if (!askedMotion && typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission) {
     askedMotion = true; DeviceMotionEvent.requestPermission().catch(() => {})
   }
-  const choice = e.target.closest('[data-say]') // on-screen answers (route rows, help options, off-route halves)
-  if (choice) return handle(choice.dataset.say)
-  if (ignoreClick || e.target.closest('button, input, select, label, #settings')) return
+  if (ignoreClick) return
   if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; return gesture('double') }
   tapTimer = setTimeout(() => { tapTimer = null; listen() }, 300)
 })
+
+// Settings open only after a 2-second hold, so a stray tap can't open them. Sliding off the button
+// cancels the hold (WCAG 2.5.2). Keyboard and screen-reader activation, and "open settings", are deliberate already.
+const gear = $('gear')
+let gearTimer = null, gearHeld = false
+const gearStop = () => { clearTimeout(gearTimer); gearTimer = null; gear.classList.remove('holding') }
+gear.onpointerdown = e => {
+  if (S.settingsOpen || e.button > 0) return
+  gear.releasePointerCapture(e.pointerId) // touch captures the pointer; release it so sliding off fires pointerleave
+  gear.classList.add('holding')
+  gearTimer = setTimeout(() => { gearStop(); gearHeld = true; buzz('short'); H.settings() }, 2000)
+}
+gear.onpointerup = () => { if (gearTimer) { gearStop(); say('To open settings, hold this button for 2 seconds, or say open settings.') } }
+gear.onpointerleave = gear.onpointercancel = () => { if (gearTimer) gearStop() }
+gear.onclick = e => {
+  if (gearHeld) return void (gearHeld = false) // the click that ends a successful hold
+  if (S.settingsOpen) closeSettings()
+  else if (e.detail === 0) H.settings()
+}
+gear.oncontextmenu = e => e.preventDefault()
 
 // Real accelerometer fall check (Phase II sensor). A hard shake of the phone also triggers it.
 let lastFall = 0
@@ -515,8 +534,8 @@ $('unlock').onclick = () => {
   else $('pinMsg').textContent = 'Wrong PIN. Try again.'
   $('pin').value = ''; syncSettings()
 }
-$('gear').onclick = () => { S.settingsOpen = !S.settingsOpen; render() }
-$('closeSettings').onclick = () => { S.settingsOpen = false; S.caretaker.unlocked = false; $('pinMsg').textContent = ''; syncSettings(); render() }
+function closeSettings() { S.settingsOpen = false; S.caretaker.unlocked = false; $('pinMsg').textContent = ''; syncSettings(); render() }
+$('closeSettings').onclick = closeSettings
 
 // ---------- Tester panel ----------
 
@@ -584,7 +603,8 @@ const GLYPH = {
 const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'
 const glyph = k => `<svg class="glyph" viewBox="0 0 48 48" aria-hidden="true">${GLYPH[k]}</svg>`
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]))
-const choiceBtn = (text, label, cls = '') => `<button type="button" class="${cls}" data-say="${esc(text)}">${label}</button>`
+// What the user can say right now. Shown as text, never as buttons (a stray touch must not call the police).
+const sayList = (label, phrases) => `<p class="say">${label}</p><ul class="acts">${phrases.map(p => `<li>“${esc(p)}”</li>`).join('')}</ul>`
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`
 
 // What the phone shows for the current state: the context line, the main area, and the band.
@@ -592,16 +612,16 @@ function screenView() {
   const m = cur(), t = S.trip || {}, here = locationText(S.here)
   const dest = S.route && N[S.route.dest].name
   if (S.screen === 'fall') return { state: 'fall', ctx: 'Fall detected',
-    main: `<p class="big">Are you OK?</p><p class="count" id="count"></p><p class="sub">seconds until THEIA texts ${esc(contact())}</p><div class="acts">${choiceBtn('Cancel', "I'm OK, cancel")}</div>` }
+    main: `<p class="big">Are you OK?</p><p class="count" id="count"></p><p class="sub">seconds until THEIA texts ${esc(contact())}</p>${sayList('To stop it, say', ["I'm OK", 'Cancel'])}` }
   if (S.screen === 'help') {
-    let q = 'Do you need help?', sub = '', acts = [['Text caretaker', `Text ${contact()}`], ['Call caretaker', `Call ${contact()}`], ['Call campus police', 'Call campus police'], ['Cancel', 'Cancel']]
-    if (S.ask === 'police') { q = `${contact()} has not answered. Call campus police?`; acts = [['Yes', 'Yes, call campus police'], ['No', 'No']] }
-    else if (S.calling) { q = `Calling ${S.calling}`; sub = 'Simulated call'; acts = [['Cancel', 'Close']] }
-    else if (S.sentAt) { q = `Text sent to ${contact()}`; sub = `Your location, sent at ${S.sentAt}`; acts = [['Call caretaker', `Call ${contact()}`], ['Call campus police', 'Call campus police'], ['Cancel', 'Close']] }
-    return { state: 'help', ctx: here, main: `<p class="big">${esc(q)}</p>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}<div class="acts">${acts.map(([s, l]) => choiceBtn(s, esc(l))).join('')}</div>` }
+    let q = 'Do you need help?', sub = '', acts = [`Text ${contact()}`, `Call ${contact()}`, 'Call campus police', 'Cancel']
+    if (S.ask === 'police') { q = `${contact()} has not answered. Call campus police?`; acts = ['Yes', 'No'] }
+    else if (S.calling) { q = `Calling ${S.calling}`; sub = 'Simulated call'; acts = ['Cancel'] }
+    else if (S.sentAt) { q = `Text sent to ${contact()}`; sub = `Your location, sent at ${S.sentAt}`; acts = [`Call ${contact()}`, 'Call campus police', 'Cancel'] }
+    return { state: 'help', ctx: here, main: `<p class="big">${esc(q)}</p>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}${sayList(acts.length > 1 ? 'Say one of these' : 'To close, say', acts)}` }
   }
   if (S.screen === 'offroute') return { state: 'offroute', ctx: 'You may be off route',
-    main: choiceBtn('1', '<b>1</b>Find a new route', 'half vis') + choiceBtn('2', `<b>2</b>Go back to ${esc(N[S.lastKnown].name)}`, 'half silver') }
+    main: `<div class="half vis"><b>1</b>Find a new route</div><div class="half silver"><b>2</b>Go back to ${esc(N[S.lastKnown].name)}</div>` }
   if (S.screen === 'elevator') {
     const path = S.route.path, target = path[m.to], wrong = S.here !== path[m.from] && S.here !== target
     return { state: 'nav', ctx: `To ${dest}`, main: `${glyph('elevator')}<p class="big">Floor ${N[target].floor}</p>`,
@@ -624,7 +644,7 @@ function screenView() {
   }
   if (S.screen === 'choose') return { state: 'choose', ctx: `To ${N[S.trip.dest].name} · ${cap(S.settings.mode)} mode`,
     band: 'vis', bandText: `Say ${S.routes.length === 2 ? '1 or 2' : '1, 2, or 3'}.`,
-    main: `<ol class="routes">${S.routes.map((r, i) => `<li>${choiceBtn(String(i + 1), `<b>${i + 1}</b><span><strong>${r.time < 60 ? 'Under a minute' : `About ${Math.round(r.time / 60)} min`}</strong><em>${plural(r.turns, 'turn')} · ${r.elevators ? 'elevator' : r.stairs ? 'stairs' : 'same floor'}</em>${r.busy.length ? `<em class="busy">Through ${esc(r.busy.join(' and '))}, busy</em>` : ''}</span>`)}</li>`).join('')}</ol>` }
+    main: `<ol class="routes">${S.routes.map((r, i) => `<li><b>${i + 1}</b><span><strong>${r.time < 60 ? 'Under a minute' : `About ${Math.round(r.time / 60)} min`}</strong><em>${plural(r.turns, 'turn')} · ${r.elevators ? 'elevator' : r.stairs ? 'stairs' : 'same floor'}</em>${r.busy.length ? `<em class="busy">Through ${esc(r.busy.join(' and '))}, busy</em>` : ''}</span></li>`).join('')}</ol>` }
   if (S.arrived) return { state: 'home', ctx: here, band: 'vis', bandText: 'You have arrived.',
     main: `${glyph('arrive')}<p class="big">${esc(N[S.arrived].name)}</p>` }
   return { state: 'home', ctx: here, band: 'vis', bandText: 'Tap anywhere and say where you want to go.',
