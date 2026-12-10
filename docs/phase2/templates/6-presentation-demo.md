@@ -20,7 +20,7 @@ From the Phase I slides (`Theia-AS-IS_and_TO-BE_v2.1 Final`):
 | S3 | Multi-floor navigation by elevator / primary user (Mark) | He can't take the stairs carrying heavy equipment. He makes 3 wrong turns looking for the elevator, and arrives 10 minutes late | "Lead me to TFLO 131 via elevator" → audio cues to the elevator, a buzz on arrival → on floor 1 the map switches, and guidance continues |
 | S4 | Personal settings + navigation modes / user (Elena), caretaker | A rigid 3-second interval is drowned out by noise, and only her caretaker can change the settings | "I'm heading to lunch at the cafeteria" → "louder", "instructions every 10 seconds", confirmed aloud → the route avoids the busy lobby → her contacts stay locked |
 
-Add one line for what's new in Phase II: the fire alarm evacuation (FR14) and Stop/Continue (FR15).
+Add one line for what's new in Phase II: the fire alarm evacuation (FR14, goal G10) and Stop/Continue (FR15).
 
 ## Agenda (20 minutes)
 
@@ -43,6 +43,7 @@ For each demo: say who the user is and which function it shows, tap "Start Sn", 
 - Do one timed rehearsal.
 - Decide the roles: who speaks, who uses the phone, and who uses the tester panel.
 - Make a backup recording.
+- Prepare one-line answers for what the demo doesn't show: the low-battery alert (FR16, goal G11) and the camera, barometer, and wearables. Each one is either spec only or a later release (see the 5 template).
 - Charge the phone, and silence its notifications.
 
 After the meeting, post in Discord what worked, for 3, 4D, and 5. Save the scenario reminder as `6-ScenarioReminder.pdf`.

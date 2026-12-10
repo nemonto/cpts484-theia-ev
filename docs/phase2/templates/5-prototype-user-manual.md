@@ -60,10 +60,12 @@ From the Phase I TO-BE scenarios, plus Phase II:
 | S4 Elena: settings and modes | "I'm heading to lunch at the cafeteria" + double-tap to confirm → "THEIA, louder", "instructions every 10 seconds", each confirmed aloud → the route avoids the busy main lobby → the caretaker's emergency contacts stay locked |
 | New: fire alarm (FR14) | A loud sound, or the tester button → strong buzz, "Do not use the elevator" → route to the exit, or to the stairwell landing if "no stairs" is set → caretaker text on screen → "Cancel" returns to the route |
 
+**Match the WRS goals (Jindo's 4B update, Dec 8):** G10 (evacuated safely when a fire alarm sounds) is the FR14 demo. G12 (health and location data protected) is the disclaimer, plus S4's locked contacts. G13 (feasible on a standard phone) is why the prototype is browser-only. G11 (help lost to a dead battery) is FR16, spec only: not in the demo, because iPhone browsers can't read the battery level. Wearables are not agents, so don't show or mention a watch.
+
 Vibe-coding tip: give the AI phase2rule.md Parts 1–2 and this table as the spec. Build one scenario at a time, and test each one on the phone. Log your prompts in your AI log.
 
 ## User Manual v2
 
-- Keep the v1.1 sections, and add: how to open the prototype (the link, and the microphone and motion permissions), the fire alarm, Stop/Continue, the tester panel, the disclaimer, and the limits (simulated beacons; on an iPhone, no vibration).
+- Keep the v1.1 sections, and add: how to open the prototype (the link, and the microphone and motion permissions), the fire alarm, Stop/Continue, the tester panel, the disclaimer, and the limits (simulated beacons; on an iPhone, no vibration; no low-battery alert yet, FR16).
 - Write it for a screen reader: numbered steps, never "look at the screen", and say what the user hears or feels at each step.
 - Save it as `5-UserManual.pdf`.
