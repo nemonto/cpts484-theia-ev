@@ -10,7 +10,7 @@ const PRESETS = {
     says: ['Take me to Spark 233', 'Yes', '1', 'Repeat', 'Where am I?'] },
   S2: { user: 'Alfred', here: 'sp210', mode: 'fast', label: 'S2 Alfred: off route + help',
     says: ['Take me to the Spark elevator', 'Yes', '1', '2', 'Yes', 'This way is blocked', 'Help', 'Text caretaker', 'Yes', 'Cancel'] },
-  S3: { user: 'Mark', here: 'tf239', mode: 'fast', label: 'S3 Mark: elevator',
+  S3: { user: 'Mark', here: 'tf239', mode: 'fast', noStairs: true, label: 'S3 Mark: elevator',
     says: ['Lead me to TFLO 131 via elevator', 'Yes', '1', 'Where am I?'] },
   S4: { user: 'Elena', here: 'tf120', mode: 'comfortable', label: 'S4 Elena: settings + modes',
     says: ["I'm heading to lunch at the cafeteria", 'Yes', '1', 'THEIA, louder', 'Instructions every 10 seconds', 'Remove Bella from my contacts', 'Open settings', 'Fast mode'] },
@@ -36,11 +36,11 @@ function load(key) {
   S = {
     preset: key, user: p.user, here: p.here, heading: null,
     settings: { volume: 0.7, rate: 1, interval: 15, vibration: 'high', mode: p.mode },
-    caretaker: { pin: '1234', unlocked: false, name: 'Bella', phone: '(509) 555-0142', fall: true, noStairs: false, mode: p.mode },
+    caretaker: { pin: '1234', unlocked: false, name: 'Bella', phone: '(509) 555-0142', fall: true, noStairs: !!p.noStairs, mode: p.mode },
     screen: 'home', settingsOpen: false, closed: new Set(), captions: [], route: null, routes: [],
     trip: null, pending: null, m: 0, step: 0, k: 1, walking: false, autoWalk: true, stopped: false,
     lastInstruction: '', lastSpokeAt: 0, lastKnown: null, resume: null, ask: null, count: 0, listening: false,
-    arrived: null, sentAt: null, calling: null,
+    arrived: null, sentAt: null, calling: null, policeQ: null,
   }
   $('log').innerHTML = ''
   log('sim', `Loaded ${p.label}. ${p.user} is at ${N[p.here].name}.`)
@@ -186,8 +186,8 @@ function handle(text) {
 const contact = () => S.caretaker.name
 const opts = () => {
   const t = S.trip || {}
-  // In a fire the stairs are the only way down, whatever the mode or caretaker setting.
-  if (t.evac) return { mode: 'fast', closed: S.closed, noElevator: true }
+  // In a fire the elevator is never used. A "no stairs" user is never sent down the stairs either (FR14 step 3).
+  if (t.evac) return { mode: 'fast', closed: S.closed, noElevator: true, noStairs: S.caretaker.noStairs }
   return { mode: S.settings.mode, closed: S.closed, noStairs: S.caretaker.noStairs || t.viaElevator }
 }
 // Help and the fall check sit on top of whatever screen was showing; cancel goes back to it.
@@ -195,7 +195,12 @@ function overlay(screen) {
   if (S.screen !== 'help' && S.screen !== 'fall') S.back = S.screen
   S.screen = screen; S.walking = false
 }
-function closeOverlay() { S.ask = null; S.sentAt = S.calling = null; S.screen = S.back || 'home'; resumeWalking() }
+function closeOverlay() {
+  S.ask = null; S.sentAt = S.calling = null; S.screen = S.back || 'home'
+  const next = S.afterOverlay; S.afterOverlay = null
+  if (next) setT('detour', 0, next) // a detour that waited for help to close; runs after "Help closed." is spoken
+  else resumeWalking()
+}
 const cur = () => S.route && S.route.mans[S.m]
 
 const H = {
@@ -263,7 +268,11 @@ const H = {
     S.walking = false
     say('OK. Finding a detour.', true)
     log('system', `Blockage reported to campus accessibility services: hallway from ${N[S.here].name} toward ${N[next].name}.`)
-    setT('detour', 1500, () => reroute(S.here, S.route.dest, 'There is no safe detour. Stay where you are. Say help if you need help.'))
+    setT('detour', 1500, function detour() {
+      // Help or the fall check opened meanwhile: start the detour when it closes, not on top of it.
+      if (S.screen === 'help' || S.screen === 'fall') { S.afterOverlay = detour; return }
+      reroute(S.here, S.route.dest, 'There is no safe detour. Stay where you are. Say help if you need help.')
+    })
   },
 
   help() {
@@ -337,6 +346,7 @@ function startRoute(r) {
   clearT('autopick')
   S.route = { path: r.path, mans: maneuvers(r.path), dest: r.path[r.path.length - 1] }
   S.m = 0; S.screen = 'nav'; S.stopped = false
+  if (cur().kind !== 'walk') { S.walking = false; return startRide() } // already standing at the stairs or the elevator
   beginManeuver(startTurn(S.heading, r.path)) // "Turn around." when the user faces the wrong way
 }
 
@@ -351,7 +361,7 @@ function beginManeuver(prefix = '') {
 
 function endRoute() {
   ;['autopick', 'detour', 'stairs'].forEach(clearT)
-  S.route = null; S.routes = []; S.walking = false; S.resume = null
+  S.route = null; S.routes = []; S.walking = false; S.resume = null; S.afterOverlay = null
 }
 
 function reroute(from, to, failText, prefixText = '') {
@@ -394,6 +404,15 @@ function endManeuver() {
     S.m++; return beginManeuver()
   }
   S.walking = false
+  if (m.end === 'arrive' && S.trip && S.trip.landing) {
+    // FR14 step 3: wait at the landing, text the caretaker, offer campus police.
+    buzz('long'); endRoute()
+    S.trip = null; S.back = 'home'
+    sendText('cannot use the stairs and is waiting at the stairwell landing during a fire alarm',
+      `You are at the stairwell landing. Stay here. Rescuers check stairwell landings first. I have texted ${contact()} your location. Do you want me to call campus police? Say yes or no.`)
+    S.ask = 'police'; S.policeQ = 'Fire alarm. Call campus police?'
+    return render()
+  }
   if (m.end === 'arrive') {
     buzz('long')
     const back = S.resume
@@ -408,9 +427,14 @@ function endManeuver() {
     return render()
   }
   S.m++
-  const ride = cur(), floor = N[path[ride.to]].floor
   buzz('short')
-  if (m.end === 'elevator') {
+  startRide()
+}
+
+// The current maneuver is an elevator or stairs ride.
+function startRide() {
+  const ride = cur(), path = S.route.path, floor = N[path[ride.to]].floor
+  if (ride.kind === 'elevator') {
     S.screen = 'elevator'
     return say(`Stop. You are at the elevator. The call button is on your right. Go to floor ${floor}.`, true)
   }
@@ -458,13 +482,13 @@ function offRouteChoice(n) {
   if (S.route) S.resume = dest
 }
 
-function sendText(reason) {
+function sendText(reason, spoken) {
   clearT('helpAuto'); clearT('fall')
   const time = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
   S.screen = 'help'; S.ask = null; S.sentAt = time
   const n = N[S.here]
   log('sms', `To ${contact()} ${S.caretaker.phone} (simulated): THEIA alert. ${S.user} ${reason}. Location: ${locationText(S.here)}. Last update ${time}. Map: https://theia.example/map?b=${n.building}&f=${n.floor}&at=${S.here}`)
-  say(`Text sent to ${contact()} with your location. If ${contact()} doesn't answer in 2 minutes, I will offer to call campus police.`)
+  say(spoken || `Text sent to ${contact()} with your location. If ${contact()} doesn't answer in 2 minutes, I will offer to call campus police.`)
 }
 
 function fall(source) {
@@ -490,8 +514,19 @@ function fireAlarm() {
   S.ask = null; S.arrived = null
   const exits = Object.keys(N).filter(id => N[id].type === 'exit' && N[id].building === N[S.here].building)
   S.trip = { dest: exits[0], evac: true }
-  const r = findRoutes(S.here, exits, opts())[0]
+  let r = findRoutes(S.here, exits, opts())[0]
   buzz('strong')
+  if (!r && S.caretaker.noStairs) {
+    // FR14 step 3: the only way out is down the stairs, and this user can't take them.
+    // Go to the stairwell landing on this floor; on arrival, text the caretaker and offer campus police.
+    const landings = Object.keys(N).filter(id => N[id].type === 'stairs' && N[id].building === N[S.here].building && N[id].floor === N[S.here].floor)
+    r = findRoutes(S.here, landings, opts())[0]
+    if (r) {
+      S.trip = { dest: r.path[r.path.length - 1], evac: true, landing: true }
+      say('Fire alarm. Evacuation mode. Do not use the elevator. You have no stairs set, so I will take you to the stairwell landing to wait for help.', true)
+      return startRoute(r)
+    }
+  }
   if (!r) { S.screen = 'home'; return say('Fire alarm. I cannot find a route to an exit. Say help.', true) }
   S.trip.dest = r.path[r.path.length - 1]
   say('Fire alarm. Evacuation mode. I will lead you to the nearest exit. Elevators are not used.', true)
@@ -574,7 +609,7 @@ $('fireBtn').onclick = fireAlarm
 $('replyBtn').onclick = () => { log('sms', `From ${contact()}: On my way. Stay where you are.`); say(`${contact()} replied: On my way. Stay where you are.`) }
 $('noReplyBtn').onclick = () => {
   log('sim', `2 minutes pass with no reply from ${contact()}.`)
-  S.ask = 'police'; S.screen = 'help'
+  S.ask = 'police'; S.policeQ = null; S.screen = 'help'
   say(`${contact()} has not answered. Do you want me to call campus police? Say yes or no.`)
 }
 
@@ -615,7 +650,7 @@ function screenView() {
     main: `<p class="big">Are you OK?</p><p class="count" id="count"></p><p class="sub">seconds until THEIA texts ${esc(contact())}</p>${sayList('To stop it, say', ["I'm OK", 'Cancel'])}` }
   if (S.screen === 'help') {
     let q = 'Do you need help?', sub = '', acts = [`Text ${contact()}`, `Call ${contact()}`, 'Call campus police', 'Cancel']
-    if (S.ask === 'police') { q = `${contact()} has not answered. Call campus police?`; acts = ['Yes', 'No'] }
+    if (S.ask === 'police') { q = S.policeQ || `${contact()} has not answered. Call campus police?`; acts = ['Yes', 'No'] }
     else if (S.calling) { q = `Calling ${S.calling}`; sub = 'Simulated call'; acts = ['Cancel'] }
     else if (S.sentAt) { q = `Text sent to ${contact()}`; sub = `Your location, sent at ${S.sentAt}`; acts = [`Call ${contact()}`, 'Call campus police', 'Cancel'] }
     return { state: 'help', ctx: here, main: `<p class="big">${esc(q)}</p>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}${sayList(acts.length > 1 ? 'Say one of these' : 'To close, say', acts)}` }

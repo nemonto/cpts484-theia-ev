@@ -50,6 +50,12 @@ const exits = Object.keys(E.N).filter(id => E.N[id].type === 'exit' && E.N[id].b
 r = first('tf239', exits, { noElevator: true })
 assert.strictEqual(E.N[r.path.at(-1)].type, 'exit')
 assert.strictEqual(r.elevators, 0)
+// FR14 step 3: with "no stairs" set, there is no way out from floor 2, so THEIA goes to the stairwell landing instead.
+assert.strictEqual(first('tf239', exits, { noElevator: true, noStairs: true }), undefined)
+r = first('tf239', ['tf2Stair'], { noElevator: true, noStairs: true })
+assert.deepStrictEqual(r.path, ['tf239', 'tf2J', 'tf2Stair'])
+// On floor 1 a "no stairs" user still walks straight out.
+assert.strictEqual(E.N[first('tf120', exits, { noElevator: true, noStairs: true }).path.at(-1)].type, 'exit')
 
 // Voice commands and place names.
 const P = s => E.parse(s)

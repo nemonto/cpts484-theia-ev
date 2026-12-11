@@ -78,7 +78,7 @@ Each one starts by loading its preset. The lines in quotes are what the user say
 
 **S4 Elena: settings and modes.** Her caretaker set Comfortable mode. "I'm heading to lunch at the cafeteria", "Yes": route 1 skips the main lobby, and route 2 is named as going through it. During the walk, "THEIA, louder" and "Instructions every 10 seconds" are confirmed aloud. "Remove Bella from my contacts" is refused: contacts are caretaker settings behind the PIN. Say "Open settings" (or hold the sliders button, top right, for 2 seconds) to see the settings screen; the demo PIN is 1234.
 
-**Phase II safety features:** fire alarm evacuation (stairs only, never the elevator), the "Stop" and "Continue" commands, fall detection with the phone's real accelerometer, the "Location unknown" warning, and the HIPAA disclaimer on the settings screen.
+**Phase II safety features:** fire alarm evacuation (never the elevator; a user with "No stairs" set, like Mark, is taken to the stairwell landing, and THEIA texts the caretaker and offers campus police), the "Stop" and "Continue" commands, fall detection with the phone's real accelerometer, the "Location unknown" warning, and the HIPAA disclaimer on the settings screen.
 
 ## Assumptions and simulated parts
 

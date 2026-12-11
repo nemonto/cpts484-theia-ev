@@ -1,17 +1,23 @@
 # Phase II demo script (task 6)
 
-Live over Zoom, Fri Dec 11, 2:20 PM. No slides: recap each scenario out loud, then show it running. Order: S1, S2, S3, S4, then the Phase II safety features. About 10 minutes in total.
+Live over Zoom, Fri Dec 11, 2:20 PM. About 10 minutes in total.
 
-Driver: Justus. The prototype and how it works are in `Phase II/prototype/README.md`.
+Order:
+1. Slides 1–4 of `THEIA Phase II Scenario Reminder.pptx`: title, the 4 AS-IS/TO-BE scenarios, the scorecard, and how we ran Phase II (with the credit to Justus).
+2. The live demo: S1, S2, S3, S4.
+3. Slide 5, "What the prototype adds since Phase I", then the live safety features.
+4. Closing.
+
+Driver: Justus Jones built the prototype, the manual, and this script. He may not be able to attend, so Zichuo Wang drives. The prototype and how it works are in `Demo Meeting/prototype/README.md`.
 
 ## Before the call (15 minutes ahead)
 
-1. In `Phase II/prototype`, run `python -m http.server 8484`.
+1. In `Demo Meeting/prototype`, run `python -m http.server 8484`.
 2. Open http://localhost:8484 in Chrome. Close every other tab.
 3. Click **Tester** in the bottom-right corner to open the tester panel. Leave it open for the whole demo.
 4. Tap the phone screen once and allow the microphone, so voice works later.
 5. Turn the laptop volume up. THEIA's voice is the demo.
-6. In Zoom, choose Share Screen, pick the Chrome window, and tick **Share sound**. Without it, nobody hears THEIA.
+6. In Zoom, choose Share Screen, pick the Chrome window, and tick **Share sound**. Without it, nobody hears THEIA. Share the PowerPoint window for the slides, then switch to Chrome.
 7. Run S1 once to warm up, then reload the page and open the tester panel again.
 
 Tips while presenting:
@@ -73,7 +79,7 @@ Do:
 4. Click **Doors open on floor 1**. They hear "You are on floor 1", and the map switches to floor 1.
 5. Let it walk to "TFLO 131 is on your left. You have arrived."
 
-Line to say: "Fast mode alone would take the stairs, which is quicker. 'Via elevator' removes the stairs from every route."
+Line to say: "Fast mode alone would take the stairs, which is quicker. 'Via elevator' removes the stairs from every route. Mark's caretaker has also set No stairs, which matters in the fire alarm at the end."
 
 ## S4 Elena: settings and modes (1.5 minutes)
 
@@ -88,12 +94,16 @@ Do:
 4. Say "Remove Bella from my contacts". THEIA refuses: the contacts are locked with the caretaker's PIN.
 5. Click the button that looks like sliders (top right of the phone) once. THEIA says "To open settings, hold this button for 2 seconds…". Then hold the mouse down on it for 2 seconds. It fills in yellow-green and Screen 5 opens. If holding feels awkward live, click "Open settings" in What the user says instead. The caretaker fields are greyed out. Type 1234, click Unlock, and they become editable. Scroll down to the HIPAA disclaimer at the bottom, then click Done, which locks the caretaker settings again.
 
-## Phase II safety features (1 minute)
+## Phase II safety features (1.5 minutes)
 
-1. Click **S3 Mark**, then **Fire alarm**. They hear "Fire alarm. Evacuation mode… Elevators are not used." The route heads for the stairs.
+Line to say first: "In a fire, THEIA never uses the elevator (FR14). Mark can't take the stairs, so FR14 says THEIA takes him to the stairwell landing, texts his caretaker, and offers campus police."
+
+The walk to the landing is only about 43 steps (20 seconds), so do steps 2 and 3 as soon as guidance starts. If you need more time, click **Pause walking**.
+
+1. Click **S3 Mark**, then **Fire alarm**. They hear a strong buzz and "Fire alarm. Evacuation mode. Do not use the elevator. You have no stairs set, so I will take you to the stairwell landing to wait for help." The band turns red.
 2. Say "Stop" ("Stopped. Say continue when you are ready."), then "Continue".
-3. Click **Next beacon** twice: "Stop. Stairs ahead. Take the stairs down to floor 1. Hold the handrail." About 6 seconds later: "You are on floor 1."
-4. Click **Lose signal**. They hear "Location unknown. Please stop and wait." Click it again to bring the signal back.
+3. Click **Lose signal**. They hear "Location unknown. Please stop and wait." Click it again: "Signal found. Continuing."
+4. At the landing: a long buzz, then "You are at the stairwell landing. Stay here. Rescuers check stairwell landings first. I have texted Bella your location. Do you want me to call campus police?" Show the SMS line in the log. Say "Yes": THEIA calls campus police and reads out where he is. Say "Cancel".
 
 ## Closing (20 seconds)
 
@@ -106,8 +116,11 @@ Do:
 - **Are the maps the real buildings?** No. They are simplified Spark and TFLO layouts built for the scenarios. Alfred's Phase I AS-IS story says the 3rd floor, but the map puts him on Spark floor 2, where room 233 is.
 - **Does it really send texts?** No, the log shows the exact text it would send. On iPhone, apps can't send a text without a tap (Q4), so a real release would use an alert server.
 - **What about HIPAA?** The agreed disclaimer is on the settings screen and in the user manual (phase2rule.md, Q5). One gap: Chrome's speech recognition sends audio to Google. That's in the limitations.
+- **What about a user who can take the stairs?** THEIA leads them down the stairs to the exit ("Stop. Stairs ahead. Take the stairs down to floor 1. Hold the handrail."). To show it: open settings, type 1234, Unlock, untick No stairs, click Done, then click Fire alarm again.
 - **Is it tested?** `node test.js` checks the route engine against all four scenarios and the fire evacuation.
 
 ## Backup recording
 
-Before Friday, record one full run in case the live demo fails. Start a Zoom meeting by yourself, share the Chrome window with Share sound on, click Record, and go through this script. Put the link in `Phase II/README.md`.
+Before the call, record one full run in case the live demo fails. Start a Zoom meeting by yourself, share the Chrome window with Share sound on, click Record, and go through this script. Put the link in the Phase II README (task 7).
+
+`Screen Recording 2026-12-10 011528.mp4` is not a valid backup. It shows an older build, recorded before the fire alarm took "No stairs" users to the stairwell landing.

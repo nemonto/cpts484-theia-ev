@@ -153,7 +153,7 @@ Phase I already covers these, and they stay as they are: fall detection (30-seco
 ## Part 3. What each work product should look like
 
 - **AI log:** for each use, write the tool, what you asked, what it gave back, what you kept or changed, and why. A single sentence like "Used ChatGPT to help write" is not enough (Phase I feedback).
-- The detailed checklists are in `templates/`. Use them for the specifics.
+- The detailed checklists are in `00-templates/`. Use them for the specifics.
 
 ### 1. Final Project Plan — Zichuo Wang
 - The Phase I plan, updated with the Phase II activities, owners, and schedule.
