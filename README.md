@@ -3,47 +3,168 @@
 Team repository for **CptS 484 — Software Requirements Engineering, Fall 2026**.
 
 **Project:** THEIA — an indoor navigation assistant for blind and visually impaired users.
-This is a *requirements engineering* project: the team's job is to analyze the informal
-*THEIA Preliminary Definition*, identify what is incomplete, inconsistent, ambiguous,
-redundant, or unsound in it, and produce defensible requirements models and specifications
-with end-to-end traceability. We are not building the app.
+This is a *requirements engineering* project: the team analyzes the informal *THEIA Preliminary
+Definition* and produces defensible requirements models and specifications with end-to-end
+traceability. Phase I delivered the issues, the improved requirements and a mock-up. Phase II adds
+KAOS goal models, a process specification, a vision document, and a functional prototype (a mobile
+web app) demonstrated live to the instructor.
+
+**Current phase: Phase II.** Final submission due **Sun, Dec 13, 2026**.
 
 ---
 
 ## Team
 
-| Member | GitHub | Owner of | Co-author of |
-|---|---|---|---|
-| Zichuo Wang | [@nemonto](https://github.com/nemonto) | D-0, D-5, D-6 · Liaison | D-3, D-4 |
-| James Zuniga | [@JZ-EECS](https://github.com/JZ-EECS) | D-1 | D-2 |
-| Austin Aragon | [@Austin-AA](https://github.com/Austin-AA) | D-2 | D-1 |
-| Justus Jones | [@Jorstors](https://github.com/Jorstors) | D-3 | — |
-| Young Kim | [@YoungCorKim](https://github.com/YoungCorKim) | D-4 | D-5, D-6 |
+| Member | GitHub | Phase II tasks |
+|---|---|---|
+| Zichuo Wang | [@nemonto](https://github.com/nemonto) | 1 Final Project Plan, 7 Repo + Submission · Liaison |
+| James Zuniga | [@JZ-EECS](https://github.com/JZ-EECS) | 2 Process Specification, 4A WRS Issues |
+| Austin Aragon | [@Austin-AA](https://github.com/Austin-AA) | 4C Responsibility + Obstacle models, 4D Functional Requirement Specification + traceability + WRS assembly |
+| Justus Jones | [@Jorstors](https://github.com/Jorstors) | 5 Functional Prototype + User Manual, 6 Demo Meeting |
+| Young Kim | [@YoungCorKim](https://github.com/YoungCorKim) | 3 Vision Document, 4B Goal models + World |
 
-Everyone reviews every work product.
-
-**Role changes in the final week (W5):** James Zuniga replaced Justus Jones as D-2 co-author,
-Zichuo Wang replaced Young Kim as D-3 co-author, and Young Kim replaced James Zuniga as D-5
-co-author. Justus Jones (D-3 owner) did not reply to the team during the final week, so Zichuo
-Wang completed WRS §3 for the assembly on Sat, Oct 17. On Sun, Oct 18, Justus submitted an
-independent WRS §3 draft and his AI usage log (PR #1):
-[`WRS-Section3-Updated.md`](docs/phase1/03-wrs/WRS-Section3-Updated.md),
-[`AI_Usage_Log.md`](docs/phase1/05-ai-usage-teamwork/Jones_Justus_AI_Usage_Report/AI_Usage_Log.md).
-After review against the slides and the prototype, its additions (priorities, acceptance
-criteria, error handling, Preliminary Definition coverage) were merged into WRS v1.1. See the
-final plan, §2.3.
+Everyone reviews every work product, and everyone attends the demo meeting.
 
 ## Links
 
 - **Discord:** `https://discord.gg/9B6YkcuVz`
-- **Project Plan (final Phase I, v1.2):** [`docs/phase1/01-project-plan/`](docs/phase1/01-project-plan/Team_EV_Project_Plan_Phase1_Final.docx)
-- **Presentation video:** https://youtu.be/0aHIRkDOK3E
+- **Phase II rules** (agreed features, names, IDs and numbers): [`docs/phase2/phase2rule.md`](docs/phase2/phase2rule.md)
+- **Prototype:** [`docs/phase2/05-prototype-user-manual/prototype/`](docs/phase2/05-prototype-user-manual/prototype/README.md) (run steps in its README)
+- **Demo script and scenario reminder slides:** [`docs/phase2/06-demo-meeting/`](docs/phase2/06-demo-meeting/)
+- **Phase I submission:** [`Phase I/`](Phase%20I/) · Phase I presentation video: https://youtu.be/0aHIRkDOK3E
 
 ---
 
-## Phase I submission (Sun, Oct 18, 2026)
+## Phase II work products
+
+| # | Work product | Weight | Owner | Working folder |
+|---|---|---|---|---|
+| 1 | Final Project Plan: the Phase I plan updated with the Phase II activities, owners and schedule | 10% | Zichuo Wang | not in the repo yet |
+| 2 | Process Specification (IDEF0) of our RE process | 10% | James Zuniga | [`docs/phase2/02-process-specification/`](docs/phase2/02-process-specification/) |
+| 3 | Vision Document: product family and initial release scope | 10% | Young Kim | not in the repo yet |
+| 4A | WRS §2 Issues | 10% | James Zuniga | [`docs/phase2/04-wrs/`](docs/phase2/04-wrs/) |
+| 4B | WRS §1, §3.1 Goal models + World | 10% | Young Kim | [`docs/phase2/04-wrs/`](docs/phase2/04-wrs/) |
+| 4C | WRS §3.2 Responsibility + Obstacle models + RS | 10% | Austin Aragon | [`docs/phase2/04-wrs/`](docs/phase2/04-wrs/) |
+| 4D | Functional Requirement Specification + traceability + WRS assembly | 10% | Austin Aragon | [`docs/phase2/04-wrs/`](docs/phase2/04-wrs/) |
+| 5 | Functional Prototype + User Manual v2 | 15% | Justus Jones | [`docs/phase2/05-prototype-user-manual/`](docs/phase2/05-prototype-user-manual/) |
+| 6 | Demo Meeting with the instructor (live, Zoom) | 5% | Justus Jones | [`docs/phase2/06-demo-meeting/`](docs/phase2/06-demo-meeting/) |
+| 7 | Repo + Submission | 10% | Zichuo Wang | [`Phase II/`](Phase%20II/), this README |
+
+**AI logs:** every member, in [`docs/phase2/07-ai-log/`](docs/phase2/07-ai-log/), one folder per member.
+The checklist for each work product is in [`docs/phase2/00-templates/`](docs/phase2/00-templates/).
+
+**Final submission:** the graded files go in [`Phase II/`](Phase%20II/) by Sun, Dec 13: the PDFs,
+the prototype code, the AI logs, and a README that lists the documents, the prototype run steps,
+and links to any cloud docs. On Canvas, we submit only the repo URL and the commit hash.
+
+---
+
+## Demo meeting (Fri, Dec 11, 2:20 PM, Zoom)
+
+A live demo of the functional prototype. The prototype demo grade is decided in this meeting.
+Each scenario shows a different user and a different function:
+
+| Scenario | User | What the demo shows |
+|---|---|---|
+| S1 | Stevie | Step-by-step guidance to Spark 233, with "Stop" and "Continue" (FR15) |
+| S2 (top priority) | Alfred, caretaker Bella | Blocked hallway and detour, off-route recovery, Help text to Bella, fall check |
+| S3 | Mark | Changing floors by elevator, TFLO 239 → TFLO 131 |
+| S4 | Elena, with her caretaker | Louder voice, instruction timing, Comfortable route, caretaker-locked settings |
+| New | Mark ("No stairs") | Fire alarm evacuation (FR14): never the elevator; stairwell landing, text to the caretaker, campus police offered |
+
+The beacons, falls and the fire alarm are simulated from the tester panel. The voice is real.
+
+**Credit:** Justus Jones built the prototype, User Manual v2 and the demo plan (tasks 5 and 6).
+He couldn't attend the demo meeting, so Zichuo Wang presented his work. The files as used in
+the meeting are in [`Demo Meeting/`](Demo%20Meeting/).
+
+**Run the prototype:** in `docs/phase2/05-prototype-user-manual/prototype/`, run
+`python -m http.server 8484`, then open http://localhost:8484 in Chrome. `node test.js` checks the
+route engine against S1–S4 and the fire evacuation.
+
+## What's new in Phase II
+
+| ID | Feature | In the demo? |
+|---|---|---|
+| FR14 | Fire alarm detection and evacuation mode (the new safety feature) | Yes |
+| FR15 | "Stop" and "Continue" voice commands | Yes |
+| FR16 | Low-battery alert | No (WRS only) |
+| FR17 | Read a room sign with the camera, on request | No (WRS, Vision) |
+| FR18 | Confirm a floor change with the barometer | No (WRS, Vision) |
+| NFR8 | Privacy and data protection (HIPAA disclaimer) | Disclaimer on the first screen |
+| NFR9 | Technical feasibility on standard phones | No (WRS, Vision) |
+
+Details, and the decisions behind them, are in [`phase2rule.md`](docs/phase2/phase2rule.md), Part 1.
+
+## How we work in Phase II
+
+1. **Discuss on Discord.**
+2. **List what's needed.** `phase2todo.md` and `newlist.md` listed what Phase II needs and the choices to make.
+3. **Agree on the rules.** Once the team agreed, the decisions went into [`phase2rule.md`](docs/phase2/phase2rule.md): the features, the shared names, IDs and numbers, and what each work product looks like.
+4. **Own a work product.** Each member works on their own tasks and follows `phase2rule.md`.
+
+To change a decision, post it in Discord first. Once the team agrees, it goes into `phase2rule.md`,
+and only then into your work.
+
+## Phase II schedule
+
+| Date | Milestone |
+|---|---|
+| By Sun, Dec 6 | First drafts of everything |
+| Thu, Dec 10 | Prototype frozen for the demo |
+| **Fri, Dec 11, 2:20 PM** | **Demo meeting with the instructor** (Zoom, 20 min) |
+| Dec 11–13 | After the demo: traceability (4D) and the initial release scope (3) matched to what the demo showed; User Manual v2; the process model finished; the plan (1) and the repo (7) |
+| **Sun, Dec 13** | **Phase II final submission:** the `Phase II/` folder; the repo URL and commit hash on Canvas |
+
+---
+
+## Repository layout
+
+```
+README.md                          # this file: team, work products, schedule, links
+Phase I/                           # final Phase I submission (graded files only)
+Phase II/                          # final Phase II submission (filled in by Sun, Dec 13)
+Demo Meeting/                      # the files used in the Dec 11 demo: prototype, slides, script, User Manual v2
+docs/
+  phase1/                          # Phase I working files
+    01-project-plan/               # D-0 / D-5, versioned
+    02-as-is-to-be/                # D-1 slides (.pptx), video link
+    03-wrs/                        # D-2 + D-3, traceability tables
+    04-prototype-user-manual/      # D-4 mockups, user manual
+    05-ai-usage-teamwork/          # D-6 per-member logs, screenshots, write-up
+    reference/                     # pointers to course documents
+  phase2/                          # Phase II working files
+    phase2rule.md                  # agreed decisions, names, IDs and numbers
+    00-templates/                  # checklist for each work product
+    02-process-specification/      # task 2: IDEF0 model
+    04-wrs/                        # task 4: WRS parts (4A–4D)
+    05-prototype-user-manual/      # task 5: prototype code, User Manual v2
+    06-demo-meeting/               # task 6: scenario reminder slides, demo script
+    07-ai-log/                     # AI usage logs, one folder per member
+```
+
+---
+
+## Working rules
+
+1. **Follow `phase2rule.md`.** Use its names, IDs and numbers exactly as written. Change a decision in Discord first (see above).
+2. **Log your AI usage as you go**, in `docs/phase2/07-ai-log/<Last_First>/`. For each use, write the
+   tool, what you asked, what it gave back, what you kept or changed, and why. A single sentence like
+   "Used ChatGPT to help write" is not enough (Phase I feedback).
+3. **Save the outputs you rejected.** A hallucinated figure you caught, a requirement that
+   contradicted the World Assumptions Masterlist, a traceability link that didn't hold: those
+   are the strongest evidence an AI log can carry.
+4. **No unreviewed AI output ships.** Nothing AI-assisted enters a deliverable until its owner has
+   verified it against the source documents and one reviewer has checked it.
+5. **Submit PDFs, not only .docx** (Phase I feedback).
+6. **Run `git pull` before you change anything**, so you start from your teammates' latest work.
+
+---
+
+## Phase I (submitted Sun, Oct 18, 2026)
 
 **Everything submitted for Phase I is in [`Phase I/`](Phase%20I/)** (see its README for the file index).
+Working files are in [`docs/phase1/`](docs/phase1/).
 
 | # | Deliverable | File in `Phase I/` |
 |---|---|---|
@@ -54,26 +175,10 @@ final plan, §2.3.
 | 5 | AI Usage and Teamwork Report | `Team_EV_AI_Usage_and_Teamwork_Report.docx` / `.pdf` |
 
 The Peer Review form (D-7) is submitted by each member individually and is not in the repo.
+Project Plan, final Phase I version (v1.2): [`docs/phase1/01-project-plan/`](docs/phase1/01-project-plan/Team_EV_Project_Plan_Phase1_Final.docx).
 
----
-
-## Phase I schedule
-
-Every week ends with a **team review at the Sunday checkpoint**: everyone reviews that week's
-output against the Requirements Review Checklist before the next week builds on it.
-
-| Week | Dates | Work | Checkpoint / milestone |
-|---|---|---|---|
-| W1 | Sep 14–20 | Team set up; preliminary plan | **Preliminary Plan submitted — Sun, Sep 20** (not graded) |
-| W2 | Sep 21–27 | Everyone reads the Preliminary Definition + Masterlist and logs ≥3 issues; issues list consolidated; the team's three scenario pairs chosen (plus the template's Stevie pair) | Sun, Sep 27: issues list + scenarios reviewed |
-| W3 | Sep 28–Oct 4 | WRS §2 completed; WRS §3 Problems and Goals started; slide skeleton; prototype sketched; Top Priority scenario chosen | Sun, Oct 4: WRS §2 complete, Problems and Goals drafted |
-| W4–W5 | Oct 5–18 | WRS §3 + traceability; slides; Top Priority scenario analysis; user manual. Midterm week, so this runs through W5 | Sun, Oct 11: midterm-week checkpoint |
-| W5 | Oct 13–18 | Presentation recorded; all other work products finished by Fri; Zichuo assembles everything on Sat (WRS document, final plan, AI report, consistency check); submission Sun | Fri, Oct 16: video uploaded, other work done · Sat, Oct 17: assembly · **Phase I submission — Sun, Oct 18** |
-| — | Sun, Oct 18 | Peer Review form, individual (moved from Mon, Oct 12) | **Peer Review form submitted — Sun, Oct 18** (mandatory) |
-
----
-
-## Work products and owners
+<details>
+<summary>Phase I owners</summary>
 
 **One owner, one co-author, four reviewers.** The owner leads the work product and pulls in the
 team's input. The co-author writes an agreed part of it with the owner, and can take it over if
@@ -92,39 +197,6 @@ not only before submission. See plan §2.3.
 | D-7 | Peer Review form | mandatory | each member, individually | — | *not in repo — submit to instructor* |
 
 **Shared by everyone:** at least three candidate issues from the Preliminary Definition during
-the elicitation week (Sep 21–27). Roughly thirty minutes. This is what keeps D-2 from being one
-person's opinion.
+the elicitation week (Sep 21–27).
 
----
-
-## Repository layout
-
-```
-README.md                          # this file — roster, liaison, links
-Phase I/                           # final Phase I submission (graded files only)
-docs/
-  phase1/
-    01-project-plan/               # D-0 / D-5, versioned
-    02-as-is-to-be/                # D-1 slides (.pptx), video link
-    03-wrs/                        # D-2 + D-3, traceability tables
-    04-prototype-user-manual/      # D-4 mockups, user manual
-    05-ai-usage-teamwork/          # D-6 per-member logs, screenshots, write-up
-    reference/                     # pointers to course documents
-```
-
----
-
-## Working rules
-
-These applied through Phase I and carry into Phase II.
-
-1. **Log your AI usage as you go.** Keep evidence in `docs/phase1/05-ai-usage-teamwork/<Your_Name>_AI_Usage_Report/`
-   (screenshots, or a short block per session using `log-template.md`). In Phase I most evidence
-   was collected at the end and the record is thin in places; in Phase II, AI logs are part of
-   each Sunday checkpoint.
-2. **Save the outputs you rejected.** A hallucinated figure you caught, a requirement that
-   contradicted the World Assumptions Masterlist, a traceability link that didn't hold — those
-   are the strongest evidence D-6 can carry.
-3. **No unreviewed AI output ships**. Nothing AI-assisted enters a
-   deliverable until its owner has verified it against the source documents and one reviewer
-   has checked it.
+</details>
