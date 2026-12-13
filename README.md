@@ -17,7 +17,7 @@ web app), shown live to the instructor on Dec 11.
 
 | Member | GitHub | Phase II tasks |
 |---|---|---|
-| Zichuo Wang | [@nemonto](https://github.com/nemonto) | 1 Final Project Plan, 7 Repo + Submission, WRS assembly · Liaison |
+| Zichuo Wang | [@nemonto](https://github.com/nemonto) | 1 Final Project Plan, 7 Repo + Submission · Liaison |
 | James Zuniga | [@JZ-EECS](https://github.com/JZ-EECS) | 2 Process Specification, 4A WRS Issues |
 | Austin Aragon | [@Austin-AA](https://github.com/Austin-AA) | 4C Responsibility + Obstacle models, 4D Functional Requirement Specification + traceability |
 | Justus Jones | [@Jorstors](https://github.com/Jorstors) | 5 Functional Prototype + User Manual, 6 Demo Meeting |
@@ -45,11 +45,11 @@ Everyone reviews every work product, and everyone attends the demo meeting.
 | 3 | Vision Document: product family and initial release scope | 10% | Young Kim | [`03-vision-document/`](docs/phase2/03-vision-document/) | v1.1 in place, matched to the demo |
 | 4A | WRS §2 Issues | 10% | James Zuniga | [`04-wrs/4A WRS.docx`](docs/phase2/04-wrs/4A%20WRS.docx) | In place, matched to the demo |
 | 4B | WRS §1, §3.1 Goal models + World | 10% | Young Kim | [`04-wrs/4B WRS.docx`](docs/phase2/04-wrs/4B%20WRS.docx) | In place, matched to the demo |
-| 4C | WRS §3.2 Responsibility + Obstacle models + RS | 10% | Austin Aragon | [`04-wrs/4C WRS.md`](docs/phase2/04-wrs/4C%20WRS.md) | Draft in place; to match to the demo |
-| 4D | Functional Requirement Specification + traceability | 10% | Austin Aragon | [`04-wrs/4D WRS.md`](docs/phase2/04-wrs/4D%20WRS.md) | Draft in place; to match to the demo |
+| 4C | WRS §3.2 Responsibility + Obstacle models + RS | 10% | Austin Aragon | [`04-wrs/4C WRS.md`](docs/phase2/04-wrs/4C%20WRS.md) | In place, matched to the demo |
+| 4D | Functional Requirement Specification + traceability | 10% | Austin Aragon | [`04-wrs/4D WRS.md`](docs/phase2/04-wrs/4D%20WRS.md) | In place, matched to the demo |
 | 5 | Functional Prototype + User Manual v2 | 15% | Justus Jones | [`05-prototype-user-manual/`](docs/phase2/05-prototype-user-manual/) | Prototype shown Dec 11; manual updated Dec 12 |
 | 6 | Demo Meeting with the instructor (live, Zoom) | 5% | Justus Jones | [`06-demo-meeting/`](docs/phase2/06-demo-meeting/) | Done Dec 11 |
-| 7 | Repo + Submission, including the WRS assembly (4A–4D merged into one document) | 10% | Zichuo Wang | [`Phase II/`](Phase%20II/), this README | Due Dec 13 |
+| 7 | Repo + Submission | 10% | Zichuo Wang | [`Phase II/`](Phase%20II/), this README | Due Dec 13 |
 
 The folders are in [`docs/phase2/`](docs/phase2/). "Share" is how the team split the work, 20% per member.
 The grade weights in Project Specification II are: plan 10%, process specification 15%, Vision 15%,
@@ -120,8 +120,8 @@ and only then into your work.
 | Sun, Dec 6 | Rules agreed, every task has an owner; target for first drafts | Done; the drafts arrived Dec 7–10 |
 | Thu, Dec 10 | Prototype frozen for the demo | Done; two fixes after the freeze |
 | **Fri, Dec 11, 2:20 PM** | **Demo meeting with the instructor** (Zoom, 20 min) | Done |
-| Sat, Dec 12 | Project plan v2.0 (1); User Manual v2 (5), Vision (3), process specification (2), 4A and 4B matched to the demo; drafts of 4C and 4D in the repo | Done |
-| Dec 12–13 | 4C and 4D matched to the demo; WRS merged and its PDF exported (Zichuo); AI logs collected | To do |
+| Sat, Dec 12 | Project plan v2.0 (1); User Manual v2 (5), Vision (3), process specification (2) and 4A–4D matched to the demo | Done |
+| Dec 12–13 | WRS merged and its PDF exported; AI logs collected | To do |
 | **Sun, Dec 13** | **Phase II final submission:** the `Phase II/` folder; the repo URL and commit hash on Canvas | To do |
 
 The full schedule, roles and risks are in the [project plan](docs/phase2/01-project-plan/).

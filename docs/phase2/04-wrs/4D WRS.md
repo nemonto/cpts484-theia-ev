@@ -34,7 +34,7 @@
 **NFRs:** NFR1, NFR4  
 **Objectives:** IFO3 / G3  
 **Scenario:** S1; S1 demo uses Stop and Continue  
-**Prototype feature:** 5-step guidance loop, voice and button backups, short/long buzz and Android vibration.
+**Prototype feature:** 5-step guidance loop, voice and button backups, short/long buzz and Android vibration. The short buzz on “Stop” is not built.
 
 ### F4 — Obstacles and blockages
 
@@ -44,7 +44,7 @@
 **NFRs:** NFR1, NFR4  
 **Objectives:** IFO4 / G4  
 **Scenario:** S1 and S2  
-**Prototype feature:** Block-this-hallway tester event and active reroute.
+**Prototype feature:** The voice command “This way is blocked” and an active reroute. There is no tester button for it.
 
 ### F5 — Floor changes
 
@@ -74,7 +74,7 @@
 **NFRs:** NFR1, NFR4, NFR5, NFR8  
 **Objectives:** IFO6 / G6  
 **Scenario:** S2  
-**Prototype feature:** Help text displayed on screen, trigger-fall event, real accelerometer, no real text sending on iPhone or the prototype.
+**Prototype feature:** Help text displayed on screen, “Fall” tester button (used in the laptop demo), accelerometer on a phone, no real text sending on iPhone or the prototype.
 
 ### F8 — Settings and modes
 
@@ -93,8 +93,8 @@
 **FRs:** FR13  
 **NFRs:** NFR8, NFR6  
 **Objectives:** IFO8 / G9  
-**Scenario:** S4 and schedule-only behavior  
-**Prototype feature:** Spec or minimum prototype; the demo table does not require a schedule event.
+**Scenario:** Spec only  
+**Prototype feature:** Spec only.
 
 ### F10 — Fire alarm and evacuation
 
@@ -105,7 +105,7 @@
 **Goal:** G10: Achieve [User evacuated safely when a fire alarm sounds].  
 **Objectives:** IFO9 (fire-alarm detection and evacuation); INFO1 (safety).  
 **Scenario:** Mark/no-stairs demo  
-**Prototype feature:** Real microphone, plus “Simulate fire alarm” tester button. The no-exit contact-selection/call-confirmation fallback is specification-only.
+**Prototype feature:** “Fire alarm” tester button, evacuation route, and stairwell landing. Detecting the alarm with the microphone and returning to the previous route after “Cancel” are not built; “Cancel” asks for a destination again. The no-exit contact-selection/call-confirmation fallback is specification-only.
 
 ### F11 — Low battery
 
@@ -132,13 +132,13 @@
 ### F13 — Privacy
 
 **Name:** Privacy and data protection  
-**Description:** THEIA keeps settings, emergency contacts, location history, and fall events encrypted on the phone and has no THEIA server. It shares location only with caretaker-set contacts during off-route or help alerts; fall and fire alerts are treated as help alerts, and low-battery texts contain no location. It displays the exact NFR8 disclaimer on the first screen and disclaims medical, HIPAA, and emergency limitations.  
+**Description:** THEIA keeps settings, emergency contacts, location history, and fall events encrypted on the phone and has no THEIA server. It shares location only with caretaker-set contacts during off-route or help alerts; fall and fire alerts are treated as help alerts, and low-battery texts contain no location. It displays the exact NFR8 disclaimer on the settings screen and disclaims medical, HIPAA, and emergency limitations.  
 **FRs:** FR10, FR14, FR17  
 **NFRs:** NFR8  
 **Goal:** G12: Maintain [Health and location data protected].  
 **Objective:** INFO8 (privacy and data protection).  
 **Scenario:** S2, S4, and the new fire-alarm flow  
-**Prototype feature:** First-screen disclaimer and on-phone data handling.
+**Prototype feature:** Disclaimer on the settings screen. The prototype saves nothing, so encrypted storage is not built, and Chrome sends voice audio to Google for speech recognition.
 
 **Required disclaimer:**
 
@@ -149,28 +149,28 @@ Location sharing follows the required disclaimer: only off-route or help alerts 
 ### F14 — Feasibility assumptions
 
 **Name:** Technical feasibility  
-**Description:** THEIA runs as a mobile web app with ordinary smartphone sensors and building Bluetooth beacons. The prototype simulates beacons and text sending. On iPhone, text sending needs a user tap, vibration is unavailable, and battery level is unavailable. Vibration is represented by an on-screen buzz indicator and sound.  
+**Description:** THEIA runs as a mobile web app with ordinary smartphone sensors and building Bluetooth beacons. The prototype simulates beacons and text sending. On iPhone, text sending needs a user tap, vibration is unavailable, and battery level is unavailable. Vibration is represented by an on-screen buzz indicator.  
 **FRs:** FR14-FR18, NFR9  
 **NFRs:** NFR9  
 **Goal:** G13: Maintain [Every feature feasible on a standard phone].  
 **Objective:** INFO9 (technical feasibility).  
 **Scenario:** S1-S4 and phase-II fire demo  
-**Prototype feature:** Mobile web app on GitHub Pages with a tester panel.
+**Prototype feature:** Mobile web app with a tester panel, run in Chrome from a local web server.
 
 
 ## 2. Prototype
 
-**Demo result: successful - no additional notes were given.** The status below records the planned demonstration scope and the known real/simulated elements.
+**Demo result: successful - no additional notes were given.** The list below records the prototype as shown and the known real/simulated elements.
 
 - Platform: mobile web app, plain HTML/CSS/JavaScript, no framework, backend, build step, paid API, or API key.
-- Hosting: GitHub Pages.
+- Hosting: none. The demo ran in Chrome on a laptop from a local web server. Use on a phone needs an HTTPS address.
 - Map: a graph stored in one JavaScript file for Spark, TFLO, and the cafeteria.
 - Routing: Fast, Safe, Comfortable, and Evacuation route engines.
 - Voice/speech: Web Speech API for spoken input/output.
-- Sensors: accelerometer/gyroscope for fall demo, real microphone for fire alarm and voice, and Vibration API on Android.
-- Simulation: Bluetooth beacons, SMS sending, and floor/barometer behavior where not real.
-- iPhone limits: show help text instead of sending, show an on-screen buzz indicator and play sound instead of vibration, and display battery/low-battery behavior as spec only.
-- Tester panel: Start S1-S4; next beacon; off-route; block hallway; change floor; lose signal; trigger fall; simulate fire alarm.
+- Sensors: accelerometer for fall detection on a phone, real microphone for voice commands, and Vibration API on Android.
+- Simulation: Bluetooth beacons, the fire alarm, falls on a laptop, SMS sending and calls, and floor changes. The barometer is not used.
+- iPhone limits: show help text instead of sending, show an on-screen buzz indicator instead of vibration, and display battery/low-battery behavior as spec only.
+- Tester panel: S1-S4; next beacon; wrong turn; miss next beacon; lose signal; Bella replies; no reply; fall; fire alarm; and “Doors open on floor N” at an elevator.
 
 **Demo outcome:** S1-S4, FR14, and FR15 were demonstrated successfully. No additional instructor feedback or failure notes were reported. Beacons and outgoing texts remained simulated as specified; FR16-FR18 remained specification only.
 
@@ -187,8 +187,8 @@ Location sharing follows the required disclaimer: only off-route or help alerts 
 | DI5 (revised) / sensor scope | G1, G13; INFO9 | WA9, NFR5, NFR9 | S1-S4/fire | Simulated beacons and defined sensor set |
 | DI6 / floor confirmation | G5; IFO13 | FR8, FR18, NFR9 | S3; FR18 spec only | Beacon floor change; barometer is not in demo |
 | DI7 / map maintenance | G4, G5 | WA7, FR7, NFR8 | S2, S3 | Blockage reporting and updated map assumptions |
-| DI8 / maximal sensor use | G10, G13; IFO9, INFO9 | FR14, FR17, FR18, NFR5, NFR9 | Fire demo; FR17-FR18 spec only | Microphone real; beacon simulation; no wearables |
-| FRI1 / schedule vs. habit | G9, G12; IFO8, INFO8 | FR13, NFR8 | S4/spec | Confirmed schedule; no habit learning |
+| DI8 / maximal sensor use | G10, G13; IFO9, INFO9 | FR14, FR17, FR18, NFR5, NFR9 | Fire demo; FR17-FR18 spec only | Microphone for voice only; fire alarm from a tester button; beacon simulation; no wearables |
+| FRI1 / schedule vs. habit | G9, G12; IFO8, INFO8 | FR13, NFR8 | Spec only | Confirmed schedule; no habit learning |
 | FRI2 / emergency on lost location | G6; IFO6 | FR9, FR10 | S2 | Off-route/help/fall controls |
 | FRI3 / distance and direction | G3; IFO3 | FR4, FR5 | S1 | Step/turn guidance |
 | FRI4 / obstacle detection | G4; IFO4 | FR6, FR7 | S1, S2 | Static obstacle and blockage handling |
@@ -196,7 +196,7 @@ Location sharing follows the required disclaimer: only off-route or help alerts 
 | FRI6 / “Where am I?” | G1; IFO1 | FR1 | S2 | Location query |
 | FRI7 / iPhone texts and no signal | G6, G13; IFO6, INFO9 | FR10, NFR8, NFR9 | S2 | Help text display; SMS not actually sent |
 | FRI8 / low battery | G11, G13; IFO11, INFO9 | FR16, NFR9 | Spec only | Battery-level access unavailable on iPhone |
-| FRI9 / pausing guidance | G3; IFO10 | FR15 | S1 | Stop/Continue; successful demo |
+| FRI9 / pausing guidance | G3; IFO10 | FR15 | S1 | Stop/Continue; successful demo. The “Stop” buzz is not built |
 | FRI10 / camera with busy hands | G8, G12; IFO12, INFO8 | FR17, NFR8 | Spec only | On-request sign reading; no always-on camera |
 | FRI11 / destination input | G2, G9; IFO2, IFO8 | FR2, FR13 | S1, S4 | Voice input/favorite/schedule confirmation |
 | FRI12 / elevator out of service | G4, G5; IFO4, IFO5 | FR7, FR8 | S3 | Blocked segment and alternate route |
@@ -210,14 +210,14 @@ Location sharing follows the required disclaimer: only off-route or help alerts 
 | NFRI6 / usability for blind users | G8; INFO4 | NFR4 | S1-S4 | Voice/gesture and audio/haptic UI |
 | NFRI7 / extensibility | G7; INFO7 | NFR7 | Spec only | Extension assumptions |
 | NFRI8 / lost or borrowed phone | G7, G12; IFO7, INFO8 | FR11, NFR8 | S4 | PIN-protected settings and local encryption |
-| NFRI9 / fire evacuation safety | G10; IFO9, INFO1 | FR14, NFR1 | Fire demo; successful | Simulated Emergency help
-| NFRI10 / HIPAA and privacy | G12; INFO8 | NFR8 | First screen/S2/S4 | Disclaimer and on-phone safeguards |
+| NFRI9 / fire evacuation safety | G10; IFO9, INFO1 | FR14, NFR1 | Fire demo; successful | Fire alarm tester button; evacuation route; simulated emergency help |
+| NFRI10 / HIPAA and privacy | G12; INFO8 | NFR8 | Settings screen/S2/S4 | Disclaimer; on-phone safeguards are spec only |
 | NFRI11 / technical feasibility | G11, G13; IFO11, INFO9 | FR16, NFR9 | Spec only/S1-S4 limits | iPhone battery/SMS/haptic limits |
 | NFRI12 / prototype location | G13; INFO9 | NFR9 | S1-S4 | Simulated beacon events |
 
 ### 3.2 Forward and backward Phase II additions
 
-The Phase II WRS provides the additional problem, goal, and objective chains below. The functional, safety, and NFR goal diagrams are in `Team_EV_WRS_Phase2.docx`; 4C's responsibility assignment follows the requirements and safety leaves shown there.
+The Phase II WRS provides the additional problem, goal, and objective chains below. The functional, safety, and NFR goal diagrams are in `4B WRS.docx`, §3.1; 4C's responsibility assignment follows the requirements and safety leaves shown there.
 
 | Problem | Goal | Objective | Requirements | Issue |
 |---|---|---|---|---|
@@ -239,21 +239,21 @@ Current backward coverage:
 | G3-G5 guidance, obstacles, floor | FR4-FR8, FR15 | S1, S2, S3 | Guidance/route/floor controls |
 | G6 help and recovery | FR9-FR10 | S2 | Off-route/help/fall |
 | G7 settings and modes | FR11-FR12 | S4 | Settings/modes |
-| G9 schedule | FR13 | S4/spec | Schedule suggestion |
-| G10 evacuation safety | IFO9, FR14, FR12, NFR1 | Fire demo | Microphone/tester panel; successful |
+| G9 schedule | FR13 | Spec only | Not in the prototype |
+| G10 evacuation safety | IFO9, FR14, FR12, NFR1 | Fire demo | Tester panel; successful |
 | G11 battery-related help availability | IFO11, FR16, INFO9/NFR9 | Spec only | iPhone battery limit recorded |
-| G12 health/location data protection | INFO8, NFR8, FR11, FR13, FR17 | S2/S4 | Disclaimer and on-phone safeguards |
+| G12 health/location data protection | INFO8, NFR8, FR11, FR13, FR17 | S2/S4 | Disclaimer; on-phone safeguards are spec only |
 | G13 standard-phone feasibility | INFO9, NFR9, FR10, FR14, FR16-FR18 | S1-S4/fire demo | Simulated beacons/SMS and documented sensor limits |
 
 ### 3.3 Demo traceability
 
 | Scenario | User/function | Requirements | Prototype result | User manual |
 |---|---|---|---|---|
-| S1 | Stevie: step-by-step guidance | FR2, FR3, FR4, FR5, FR6, FR15 | Successful; no additional notes reported | Part 5 manual alignment remains |
-| S2 | Alfred/Bella: off route, help, fall | FR1, FR7, FR9, FR10 | Successful; no additional notes reported | Part 5 manual alignment remains |
-| S3 | Mark: elevator floor change | FR2, FR3, FR8 | Successful; no additional notes reported | Part 5 manual alignment remains |
-| S4 | Elena/caretaker: settings and Comfortable mode | FR11, FR12, NFR3, NFR6 | Successful; no additional notes reported | Part 5 manual alignment remains |
-| Fire alarm | Mark with “no stairs” | FR14, FR12, NFR8, NFR9 | Successful; no additional notes reported | Part 5 manual alignment remains |
+| S1 | Stevie: step-by-step guidance | FR2, FR3, FR4, FR5, FR6, FR15 | Successful; no additional notes reported | User Manual v2, Section 4 |
+| S2 | Alfred/Bella: off route, help, fall | FR1, FR7, FR9, FR10 | Successful; no additional notes reported | User Manual v2, Section 6 |
+| S3 | Mark: elevator floor change | FR2, FR3, FR8 | Successful; no additional notes reported | User Manual v2, Section 5 |
+| S4 | Elena/caretaker: settings and Comfortable mode | FR11, FR12, NFR3, NFR6 | Successful; no additional notes reported | User Manual v2, Section 7 |
+| Fire alarm | Mark with “no stairs” | FR14, FR12, NFR8, NFR9 | Successful; no additional notes reported | User Manual v2, Section 10.1 |
 
 ### 3.4 Definition coverage
 

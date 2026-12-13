@@ -53,7 +53,7 @@ Phase I already covers these, and they stay as they are: fall detection (30-seco
 
 **FR16. Low-battery alert** (spec only)
 - At 20%: "Battery is at 20 percent."
-- At 10%: THEIA texts the caretaker the last known location.
+- At 10%: THEIA texts the caretaker that the battery is low. The text has no location, because the disclaimer (NFR8) allows sharing it only during an off-route or help alert.
 - Priority: Medium. It isn't in the demo, because iPhone browsers can't read the battery level. Record that as a feasibility limit.
 
 **FR17. Read a room sign with the camera** (spec only)
@@ -177,7 +177,7 @@ Phase I already covers these, and they stay as they are: fall detection (30-seco
 - Mention safety, feasibility, sensors, and the HIPAA disclaimer (word for word).
 
 ### 4. WRS, Phase II version
-Same template as Phase I. Update the Phase I content, and mark what is new in Phase II. All models are built in the KAOS modeling editor.
+Same template as Phase I. Update the Phase I content, and mark what is new in Phase II. All models are built in the KAOS modeling editor. The four parts are merged into one document, with IDs and numbers that match Part 2, and exported as a PDF.
 
 **4A. Issues (§2) — James Zuniga**
 - The Phase I issues are kept, and revised where a Phase II decision changes them (for example, the camera and sensor issues).
@@ -198,9 +198,6 @@ Same template as Phase I. Update the Phase I content, and mark what is new in Ph
 **4D. Functional Requirement Specification + traceability — Austin Aragon**
 - A new section, "Functional Requirement Specification": each FR and NFR written as a description of an app feature (what the user does, what THEIA does, what they hear and feel). This was the part missing in Phase I.
 - Traceability: issue → goal → FR/NFR → scenario → prototype feature. Matched to the real prototype after the demo.
-
-**WRS assembly — Zichuo Wang**
-- Merge all WRS parts into one document, check that the IDs and numbers match Part 2, and export a PDF.
 
 ### 5. Functional Prototype + User Manual — Justus Jones
 **Zoom Meeting: Dec 11 14:20PM**.
@@ -267,7 +264,6 @@ Before the meeting:
 After the meeting: post in Discord what worked and what didn't. 4D (traceability), 3 (initial release scope), and 5 (user manual) use that list.
 
 ### 7. Repo + Submission — Zichuo Wang
-- Zichuo collects everyone's files, assembles the WRS (see §4), and makes the final submission.
 - The `Phase II/` folder in the repo, with all the PDFs, the prototype code (or a link to it), and the AI logs.
 - `Phase II/README.md`: a list of the documents, the prototype link and run steps, and links to any cloud docs.
 - Submit the repo URL and the commit hash on Canvas.
