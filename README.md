@@ -7,9 +7,9 @@ This is a *requirements engineering* project: the team analyzes the informal *TH
 Definition* and produces defensible requirements models and specifications with end-to-end
 traceability. Phase I delivered the issues, the improved requirements and a mock-up. Phase II adds
 KAOS goal models, a process specification, a vision document, and a functional prototype (a mobile
-web app) demonstrated live to the instructor.
+web app), shown live to the instructor on Dec 11.
 
-**Current phase: Phase II.** Final submission due **Sun, Dec 13, 2026**.
+**Current phase: Phase II.** The demo meeting is done (Fri, Dec 11). Final submission due **Sun, Dec 13, 2026**.
 
 ---
 
@@ -17,9 +17,9 @@ web app) demonstrated live to the instructor.
 
 | Member | GitHub | Phase II tasks |
 |---|---|---|
-| Zichuo Wang | [@nemonto](https://github.com/nemonto) | 1 Final Project Plan, 7 Repo + Submission · Liaison |
+| Zichuo Wang | [@nemonto](https://github.com/nemonto) | 1 Final Project Plan, 7 Repo + Submission, WRS assembly · Liaison |
 | James Zuniga | [@JZ-EECS](https://github.com/JZ-EECS) | 2 Process Specification, 4A WRS Issues |
-| Austin Aragon | [@Austin-AA](https://github.com/Austin-AA) | 4C Responsibility + Obstacle models, 4D Functional Requirement Specification + traceability + WRS assembly |
+| Austin Aragon | [@Austin-AA](https://github.com/Austin-AA) | 4C Responsibility + Obstacle models, 4D Functional Requirement Specification + traceability |
 | Justus Jones | [@Jorstors](https://github.com/Jorstors) | 5 Functional Prototype + User Manual, 6 Demo Meeting |
 | Young Kim | [@YoungCorKim](https://github.com/YoungCorKim) | 3 Vision Document, 4B Goal models + World |
 
@@ -28,6 +28,7 @@ Everyone reviews every work product, and everyone attends the demo meeting.
 ## Links
 
 - **Discord:** `https://discord.gg/9B6YkcuVz`
+- **Project plan v2.0:** [`docs/phase2/01-project-plan/`](docs/phase2/01-project-plan/)
 - **Phase II rules** (agreed features, names, IDs and numbers): [`docs/phase2/phase2rule.md`](docs/phase2/phase2rule.md)
 - **Prototype:** [`docs/phase2/05-prototype-user-manual/prototype/`](docs/phase2/05-prototype-user-manual/prototype/README.md) (run steps in its README)
 - **Demo script and scenario reminder slides:** [`docs/phase2/06-demo-meeting/`](docs/phase2/06-demo-meeting/)
@@ -37,18 +38,22 @@ Everyone reviews every work product, and everyone attends the demo meeting.
 
 ## Phase II work products
 
-| # | Work product | Weight | Owner | Working folder |
-|---|---|---|---|---|
-| 1 | Final Project Plan: the Phase I plan updated with the Phase II activities, owners and schedule | 10% | Zichuo Wang | not in the repo yet |
-| 2 | Process Specification (IDEF0) of our RE process | 10% | James Zuniga | [`docs/phase2/02-process-specification/`](docs/phase2/02-process-specification/) |
-| 3 | Vision Document: product family and initial release scope | 10% | Young Kim | not in the repo yet |
-| 4A | WRS §2 Issues | 10% | James Zuniga | [`docs/phase2/04-wrs/`](docs/phase2/04-wrs/) |
-| 4B | WRS §1, §3.1 Goal models + World | 10% | Young Kim | [`docs/phase2/04-wrs/`](docs/phase2/04-wrs/) |
-| 4C | WRS §3.2 Responsibility + Obstacle models + RS | 10% | Austin Aragon | [`docs/phase2/04-wrs/`](docs/phase2/04-wrs/) |
-| 4D | Functional Requirement Specification + traceability + WRS assembly | 10% | Austin Aragon | [`docs/phase2/04-wrs/`](docs/phase2/04-wrs/) |
-| 5 | Functional Prototype + User Manual v2 | 15% | Justus Jones | [`docs/phase2/05-prototype-user-manual/`](docs/phase2/05-prototype-user-manual/) |
-| 6 | Demo Meeting with the instructor (live, Zoom) | 5% | Justus Jones | [`docs/phase2/06-demo-meeting/`](docs/phase2/06-demo-meeting/) |
-| 7 | Repo + Submission | 10% | Zichuo Wang | [`Phase II/`](Phase%20II/), this README |
+| # | Work product | Share | Owner | File or folder | Status (Dec 12) |
+|---|---|---|---|---|---|
+| 1 | Final Project Plan: the Phase I plan updated with the Phase II activities, owners and schedule | 10% | Zichuo Wang | [`01-project-plan/`](docs/phase2/01-project-plan/) | v2.0 in place |
+| 2 | Process Specification (IDEF0) of our RE process | 10% | James Zuniga | [`02-process-specification/`](docs/phase2/02-process-specification/) | In place, matched to the demo |
+| 3 | Vision Document: product family and initial release scope | 10% | Young Kim | [`03-vision-document/`](docs/phase2/03-vision-document/) | v1.1 in place, matched to the demo |
+| 4A | WRS §2 Issues | 10% | James Zuniga | [`04-wrs/4A WRS.docx`](docs/phase2/04-wrs/4A%20WRS.docx) | In place, matched to the demo |
+| 4B | WRS §1, §3.1 Goal models + World | 10% | Young Kim | [`04-wrs/4B WRS.docx`](docs/phase2/04-wrs/4B%20WRS.docx) | In place, matched to the demo |
+| 4C | WRS §3.2 Responsibility + Obstacle models + RS | 10% | Austin Aragon | [`04-wrs/4C WRS.md`](docs/phase2/04-wrs/4C%20WRS.md) | Draft in place; to match to the demo |
+| 4D | Functional Requirement Specification + traceability | 10% | Austin Aragon | [`04-wrs/4D WRS.md`](docs/phase2/04-wrs/4D%20WRS.md) | Draft in place; to match to the demo |
+| 5 | Functional Prototype + User Manual v2 | 15% | Justus Jones | [`05-prototype-user-manual/`](docs/phase2/05-prototype-user-manual/) | Prototype shown Dec 11; manual updated Dec 12 |
+| 6 | Demo Meeting with the instructor (live, Zoom) | 5% | Justus Jones | [`06-demo-meeting/`](docs/phase2/06-demo-meeting/) | Done Dec 11 |
+| 7 | Repo + Submission, including the WRS assembly (4A–4D merged into one document) | 10% | Zichuo Wang | [`Phase II/`](Phase%20II/), this README | Due Dec 13 |
+
+The folders are in [`docs/phase2/`](docs/phase2/). "Share" is how the team split the work, 20% per member.
+The grade weights in Project Specification II are: plan 10%, process specification 15%, Vision 15%,
+WRS 30%, presentation and prototype 30%.
 
 **AI logs:** every member, in [`docs/phase2/07-ai-log/`](docs/phase2/07-ai-log/), one folder per member.
 The checklist for each work product is in [`docs/phase2/00-templates/`](docs/phase2/00-templates/).
@@ -59,12 +64,12 @@ and links to any cloud docs. On Canvas, we submit only the repo URL and the comm
 
 ---
 
-## Demo meeting (Fri, Dec 11, 2:20 PM, Zoom)
+## Demo meeting (held Fri, Dec 11, 2:20 PM, Zoom)
 
-A live demo of the functional prototype. The prototype demo grade is decided in this meeting.
-Each scenario shows a different user and a different function:
+We showed the functional prototype live to the instructor. The prototype demo grade is decided in this
+meeting. Each scenario has a different user and a different function:
 
-| Scenario | User | What the demo shows |
+| Scenario | User | What the demo covers |
 |---|---|---|
 | S1 | Stevie | Step-by-step guidance to Spark 233, with "Stop" and "Continue" (FR15) |
 | S2 (top priority) | Alfred, caretaker Bella | Blocked hallway and detour, off-route recovery, Help text to Bella, fall check |
@@ -76,7 +81,9 @@ The beacons, falls and the fire alarm are simulated from the tester panel. The v
 
 **Credit:** Justus Jones built the prototype, User Manual v2 and the demo plan (tasks 5 and 6).
 He couldn't attend the demo meeting, so Zichuo Wang presented his work. The files as used in
-the meeting are in [`Demo Meeting/`](Demo%20Meeting/).
+the meeting are in [`Demo Meeting/`](Demo%20Meeting/), and they stay as they were. User Manual v2 was
+corrected after the demo, so use the copy in
+[`docs/phase2/05-prototype-user-manual/`](docs/phase2/05-prototype-user-manual/).
 
 **Run the prototype:** in `docs/phase2/05-prototype-user-manual/prototype/`, run
 `python -m http.server 8484`, then open http://localhost:8484 in Chrome. `node test.js` checks the
@@ -86,12 +93,12 @@ route engine against S1–S4 and the fire evacuation.
 
 | ID | Feature | In the demo? |
 |---|---|---|
-| FR14 | Fire alarm detection and evacuation mode (the new safety feature) | Yes |
+| FR14 | Fire alarm detection and evacuation mode (the new safety feature) | Yes (a tester button starts the alarm) |
 | FR15 | "Stop" and "Continue" voice commands | Yes |
 | FR16 | Low-battery alert | No (WRS only) |
 | FR17 | Read a room sign with the camera, on request | No (WRS, Vision) |
 | FR18 | Confirm a floor change with the barometer | No (WRS, Vision) |
-| NFR8 | Privacy and data protection (HIPAA disclaimer) | Disclaimer on the first screen |
+| NFR8 | Privacy and data protection (HIPAA disclaimer) | Disclaimer on the settings screen |
 | NFR9 | Technical feasibility on standard phones | No (WRS, Vision) |
 
 Details, and the decisions behind them, are in [`phase2rule.md`](docs/phase2/phase2rule.md), Part 1.
@@ -108,13 +115,16 @@ and only then into your work.
 
 ## Phase II schedule
 
-| Date | Milestone |
-|---|---|
-| By Sun, Dec 6 | First drafts of everything |
-| Thu, Dec 10 | Prototype frozen for the demo |
-| **Fri, Dec 11, 2:20 PM** | **Demo meeting with the instructor** (Zoom, 20 min) |
-| Dec 11–13 | After the demo: traceability (4D) and the initial release scope (3) matched to what the demo showed; User Manual v2; the process model finished; the plan (1) and the repo (7) |
-| **Sun, Dec 13** | **Phase II final submission:** the `Phase II/` folder; the repo URL and commit hash on Canvas |
+| Date | Milestone | Status |
+|---|---|---|
+| Sun, Dec 6 | Rules agreed, every task has an owner; target for first drafts | Done; the drafts arrived Dec 7–10 |
+| Thu, Dec 10 | Prototype frozen for the demo | Done; two fixes after the freeze |
+| **Fri, Dec 11, 2:20 PM** | **Demo meeting with the instructor** (Zoom, 20 min) | Done |
+| Sat, Dec 12 | Project plan v2.0 (1); User Manual v2 (5), Vision (3), process specification (2), 4A and 4B matched to the demo; drafts of 4C and 4D in the repo | Done |
+| Dec 12–13 | 4C and 4D matched to the demo; WRS merged and its PDF exported (Zichuo); AI logs collected | To do |
+| **Sun, Dec 13** | **Phase II final submission:** the `Phase II/` folder; the repo URL and commit hash on Canvas | To do |
+
+The full schedule, roles and risks are in the [project plan](docs/phase2/01-project-plan/).
 
 ---
 
@@ -124,7 +134,7 @@ and only then into your work.
 README.md                          # this file: team, work products, schedule, links
 Phase I/                           # final Phase I submission (graded files only)
 Phase II/                          # final Phase II submission (filled in by Sun, Dec 13)
-Demo Meeting/                      # the files used in the Dec 11 demo: prototype, slides, script, User Manual v2
+Demo Meeting/                      # the files as used in the Dec 11 demo: prototype, slides, script, User Manual v2
 docs/
   phase1/                          # Phase I working files
     01-project-plan/               # D-0 / D-5, versioned
@@ -136,9 +146,11 @@ docs/
   phase2/                          # Phase II working files
     phase2rule.md                  # agreed decisions, names, IDs and numbers
     00-templates/                  # checklist for each work product
+    01-project-plan/               # task 1: project plan v2.0
     02-process-specification/      # task 2: IDEF0 model
+    03-vision-document/            # task 3: Vision and Scope document
     04-wrs/                        # task 4: WRS parts (4A–4D)
-    05-prototype-user-manual/      # task 5: prototype code, User Manual v2
+    05-prototype-user-manual/      # task 5: prototype code, User Manual v2 (updated after the demo)
     06-demo-meeting/               # task 6: scenario reminder slides, demo script
     07-ai-log/                     # AI usage logs, one folder per member
 ```

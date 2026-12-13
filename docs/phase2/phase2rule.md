@@ -3,6 +3,7 @@
 Everyone follows this file while working on their part, so the documents, the models, and the prototype all say the same thing.
 
 - If you want to change a decision, post it in Discord first. Once the team agrees, the change goes into this file, and only then into your work.
+- **Updated Dec 12, after the demo:** the requirements are the same. Lines marked "Prototype (Dec 11)" say where the prototype we showed differs from a requirement. In the documents, describe the prototype as it was shown.
 
 ---
 
@@ -28,7 +29,7 @@ Everyone follows this file while working on their part, so the documents, the mo
 | FR16 | Low-battery alert | WRS only | No |
 | FR17 | Read a room sign with the camera, on request | WRS, Vision | No |
 | FR18 | Confirm a floor change with the barometer | WRS, Vision | No |
-| NFR8 | Privacy and data protection (HIPAA disclaimer) | WRS, Vision, manual, prototype | Disclaimer on the first screen |
+| NFR8 | Privacy and data protection (HIPAA disclaimer) | WRS, Vision, manual, prototype | Disclaimer on the settings screen |
 | NFR9 | Technical feasibility on standard phones | WRS, Vision | No |
 
 Phase I already covers these, and they stay as they are: fall detection (30-second check), Help with caretaker and campus police escalation, off-route recovery, blockage reports and detours, and the 5-step warnings.
@@ -41,12 +42,13 @@ Phase I already covers these, and they stay as they are: fall detection (30-seco
   1. A strong continuous buzz, then it says: "Fire alarm detected. Do not use the elevator. I will take you to the nearest exit. Say Cancel if this is not a fire alarm."
   2. It switches to evacuation mode and routes to the nearest exit. Elevators are never used.
   3. If the user has "no stairs" set (for example, Mark), THEIA guides them to the nearest stairwell landing, texts the caretaker, and offers to call campus police.
-  4. If the user says "Cancel", THEIA goes back to the previous route.
+  4. If the user says "Cancel", THEIA goes back to the previous route. Prototype (Dec 11): "Cancel" ends the evacuation and asks for a destination again; going back to the route is a later release.
 - Priority: High.
-- In the demo: the real microphone (loudness check), plus a tester-panel button, "Simulate fire alarm", as a backup.
+- Prototype (Dec 11): the "Fire alarm" button in the tester panel starts the alarm. Hearing the alarm with the microphone is not built; the Vision lists it as a later release. The spoken warning is also shorter than the one above.
 
 **FR15. "Stop" and "Continue"**
 - "Stop" freezes guidance at once: no more instructions, and a short buzz. "Continue" resumes from the current location.
+- Prototype (Dec 11): "Stop" freezes guidance and answers by voice, but the short buzz is not built.
 - Priority: High. It's in the demo.
 
 **FR16. Low-battery alert** (spec only)
@@ -66,7 +68,7 @@ Phase I already covers these, and they stay as they are: fall detection (30-seco
 **NFR8. Privacy and data protection**
 - Approach: a disclaimer, plus simple safeguards. All data stays on the phone. There is no THEIA server.
 - Location is shared only with the contacts the caretaker sets, and only during a help, fall, fire, or off-route alert.
-- Use this disclaimer text, word for word, everywhere it appears (Vision, WRS, user manual, and the prototype's first screen):
+- Use this disclaimer text, word for word, everywhere it appears (Vision, WRS, user manual, and the prototype's settings screen):
 
 > THEIA is a navigation aid. It is not a medical device and does not provide medical care or monitoring. THEIA is not a HIPAA covered entity or business associate. Even so, it protects the data it handles: settings, emergency contacts, location history, and fall events are stored encrypted on the phone; your location is shared only with the contacts your caretaker sets, and only during an off-route or help alert; camera images are processed on the phone and not stored. Fall detection and help alerts can fail (no signal, dead battery, a missed fall). Keep using your cane or guide dog, and call 911 directly in an emergency.
 
@@ -75,7 +77,7 @@ Phase I already covers these, and they stay as they are: fall detection (30-seco
 - Known limits, written in the WRS as assumptions:
   - Indoor location needs beacons. The prototype simulates them.
   - On an iPhone, a text can't be sent without the user tapping Send. The prototype shows the help text on screen instead of sending it.
-  - Vibration doesn't work in iPhone browsers. The prototype shows an on-screen "buzz" indicator and plays a sound.
+  - Vibration doesn't work in iPhone browsers. The prototype shows an on-screen "buzz" indicator instead.
   - Battery level can't be read on an iPhone (FR16).
 
 ### 1.3 Sensor decisions
@@ -83,8 +85,9 @@ Phase I already covers these, and they stay as they are: fall detection (30-seco
 | Sensor | Decision | Use |
 |---|---|---|
 | Bluetooth beacons | Spec; simulated in the demo | Room-level location |
-| Accelerometer + gyroscope | **Demo** | Fall detection (shake the phone) |
-| Microphone | **Demo** | Voice commands, fire alarm detection (FR14) |
+| Accelerometer | **Demo** | Fall detection (shake the phone; on a laptop, the "Fall" tester button) |
+| Gyroscope | Spec only | Fall detection |
+| Microphone | **Demo** (voice commands) | Voice commands; fire alarm detection (FR14) is spec only |
 | Speaker + vibration | **Demo** | Spoken guidance, buzz patterns |
 | Camera | Spec only | Emergency photo (Phase I); read a sign (FR17) |
 | Barometer | Spec only | Floor confirmation (FR18) |
@@ -192,9 +195,11 @@ Same template as Phase I. Update the Phase I content, and mark what is new in Ph
 - At least one obstacle model. Suggested: the obstacles to Achieve [Off-route user recovered or helped], plus "Fire alarm during navigation".
 - FR14–FR18 and NFR8–NFR9 written in the Phase I table format. Phase I FRs and NFRs updated where needed.
 
-**4D. Functional Requirement Specification + traceability + assembly — Austin Aragon**
+**4D. Functional Requirement Specification + traceability — Austin Aragon**
 - A new section, "Functional Requirement Specification": each FR and NFR written as a description of an app feature (what the user does, what THEIA does, what they hear and feel). This was the part missing in Phase I.
 - Traceability: issue → goal → FR/NFR → scenario → prototype feature. Matched to the real prototype after the demo.
+
+**WRS assembly — Zichuo Wang**
 - Merge all WRS parts into one document, check that the IDs and numbers match Part 2, and export a PDF.
 
 ### 5. Functional Prototype + User Manual — Justus Jones
@@ -202,9 +207,9 @@ Same template as Phase I. Update the Phase I content, and mark what is new in Ph
 
 **Prototype (keep it simple):**
 - A mobile web app: **plain HTML, CSS, and JavaScript**. No framework, no build step, no backend, no paid APIs, no API keys.
-- Hosted on **GitHub Pages**. It's free, and its HTTPS lets the microphone and motion sensors work. On a free account, Pages needs a public repo.
-- For the demo, open it in Chrome on an Android phone, where vibration works. It also runs on an iPhone, with the on-screen buzz indicator instead.
-- Browser features used: the Web Speech API (spoken output and voice input), DeviceMotion (fall detection), microphone loudness (fire alarm), and the Vibration API.
+- Run from a local web server (`python -m http.server 8484`) and opened in Chrome on a laptop, as in the Dec 11 demo. It is not hosted on GitHub Pages. On a phone, the microphone and motion sensor need an HTTPS address, so it would have to be hosted first.
+- On an Android phone, vibration works. On an iPhone or a laptop, the on-screen buzz indicator shows instead.
+- Browser features used: the Web Speech API (spoken output and voice input), DeviceMotion (fall detection), and the Vibration API.
 - Inside the app:
   - A small map of Spark, TFLO, and the cafeteria, stored as a graph in one JS file (nodes = beacons, edges = hallways).
   - A route engine for Fast, Safe, Comfortable, and Evacuation.
@@ -212,10 +217,10 @@ Same template as Phase I. Update the Phase I content, and mark what is new in Ph
   - A button for every voice command, as a backup.
 - A **tester panel** with:
   - Scenario buttons, "Start S1" to "Start S4". Each sets the user, the starting point, and the settings, so a scenario starts with one tap in the meeting.
-  - Event buttons: next beacon, go off route, block this hallway, change floor, lose signal, trigger a fall, and simulate a fire alarm.
+  - Event buttons: next beacon, wrong turn, miss next beacon, lose signal, fall, and fire alarm, plus "Doors open on floor N" at an elevator. A blocked hallway has no button; the user says "This way is blocked".
 - The help text is shown on screen with the building, floor, nearest room, time, and contact (Bella). It is not really sent.
 - It must show every row of the demo table in §6. Each scenario shows its own function, not the same flow four times.
-- The disclaimer is on the first screen. A list of assumptions and simulated parts goes in the README.
+- The disclaimer is on the settings screen. A list of assumptions and simulated parts goes in the README.
 
 **User Manual v2** (due Dec 13, written to match what the demo actually showed):
 - The Phase I sections (v1.1), plus: how to open the prototype (the link, and the permissions to allow), fire alarm and Stop, the tester panel, and the disclaimer.
@@ -252,6 +257,8 @@ What each demo shows (the minimum; each row is a different user and a different 
 
 For each demo, say what is real and what is simulated (for example, the beacons are simulated and the voice is real).
 
+As shown on Dec 11: the demo ran on a laptop, so the fire alarm came from the tester button, not from a loud sound.
+
 Before the meeting:
 - [ ] The prototype is frozen on Thu, Dec 10 (Part 3, §5)
 - [ ] The Zoom setup is tested: the phone screen is visible (screen mirroring, or a camera pointed at the phone), and the phone's audio can be heard
@@ -260,6 +267,7 @@ Before the meeting:
 After the meeting: post in Discord what worked and what didn't. 4D (traceability), 3 (initial release scope), and 5 (user manual) use that list.
 
 ### 7. Repo + Submission — Zichuo Wang
+- Zichuo collects everyone's files, assembles the WRS (see §4), and makes the final submission.
 - The `Phase II/` folder in the repo, with all the PDFs, the prototype code (or a link to it), and the AI logs.
 - `Phase II/README.md`: a list of the documents, the prototype link and run steps, and links to any cloud docs.
 - Submit the repo URL and the commit hash on Canvas.
