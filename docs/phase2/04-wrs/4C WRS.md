@@ -61,7 +61,11 @@ Use the following agreed agent vocabulary in the functional, safety, and NFR goa
 | phone sensors | Microphone supports voice input and fire-alarm detection; accelerometer/gyroscope support fall detection; barometer supports optional floor confirmation; camera supports on-request sign reading; speaker/vibration support user feedback. |
 | cellular network | Carry the phone's SMS and calls when service is available; unavailable service is handled by the 30 s retry rule. |
 
-The goal-model diagrams are in `4B WRS.docx`, §3.1. Every requirement leaf below has exactly one responsible agent; the stakeholder/world rows are expectations, not additional responsibility assignments. THEIA owns each app-controlled FR/NFR leaf. **Figure-ready diagram artifacts are still not included in this Markdown; when assembling the WRS, include the KAOS figures and captions from the agreed modeling editor.**
+The goal-model diagrams are in `4B WRS.docx`, §3.1. Every requirement leaf below has exactly one responsible agent; the stakeholder/world rows are expectations, not additional responsibility assignments. THEIA owns each app-controlled FR/NFR leaf. The KAOS source files (`.dot`, for the KAOS modeling editor) and images are in `kaos-models/`.
+
+![Responsibility model, part 1](kaos-models/2-responsibility-model-theia.png)
+
+**Figure: Responsibility model, part 1.** Requirements (green, thick border) assigned to THEIA (hexagon = agent; red link = responsibility).
 
 | Goal-model leaf | Responsible agent |
 |---|---|
@@ -82,6 +86,10 @@ The goal-model diagrams are in `4B WRS.docx`, §3.1. Every requirement leaf belo
 | Safety subgoals: detect fire alarm; provide accessible evacuation guidance; provide assistance when stairs cannot be used; permit cancellation of a false alarm | THEIA |
 | Safety subgoal: avoid help loss due to a dead battery | THEIA |
 
+![Responsibility model, part 2](kaos-models/3-responsibility-model-environment.png)
+
+**Figure: Responsibility model, part 2.** Expectations (yellow) assigned to the agents outside THEIA.
+
 | Expectation / environmental contribution | Agent |
 |---|---|
 | Choose destinations and modes, confirm actions, report blockages, use Stop/Continue, cancel a false alarm, and follow evacuation guidance | user |
@@ -97,6 +105,10 @@ The goal-model diagrams are in `4B WRS.docx`, §3.1. Every requirement leaf belo
 
 #### Obstacle model 1: Off-route recovery or help
 
+![Obstacle model 1](kaos-models/4-obstacle-model-off-route.png)
+
+**Figure: Obstacle model 1.** Obstacles (red) that obstruct G6, and the requirements (green, right) that resolve them.
+
 **Top-level obstructed goal:** **Achieve [Off-route user recovered or helped]**
 
 | Obstacle | Resolution / requirement |
@@ -110,7 +122,11 @@ The goal-model diagrams are in `4B WRS.docx`, §3.1. Every requirement leaf belo
 
 #### Obstacle model 2: Fire alarm during navigation
 
-**Top-level obstructed goal:** **Achieve [User safely evacuates after a fire alarm]**
+![Obstacle model 2](kaos-models/5-obstacle-model-fire-alarm.png)
+
+**Figure: Obstacle model 2.** Obstacles (red) that obstruct G10, and the requirements (green, right) that resolve them.
+
+**Top-level obstructed goal:** **Achieve [User evacuated safely when a fire alarm sounds]**
 
 | Obstacle | Resolution / requirement |
 |---|---|
