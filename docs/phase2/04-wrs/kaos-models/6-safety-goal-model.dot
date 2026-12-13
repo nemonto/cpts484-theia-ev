@@ -1,0 +1,52 @@
+// THEIA safety goal model
+// Open in the KAOS modeling editor: https://github.com/OrdinaryHyphen/KAOS-modeling-editor
+strict digraph {
+  graph [rankdir=RL, nodesep=0.1, ranksep=0.17, margin=0.05, pad=0.05]
+  node [fontname="Arial", fontsize=9, margin="0.04,0.03"]
+  edge [arrowsize=0.6]
+
+  // Goals
+  node [shape=polygon, sides=4, skew=0.12, style=filled, fillcolor="palegreen", color="forestgreen", width=1.42, fixedsize=true]
+  S [label="Maintain\nUser safety during\nindoor navigation", height=0.51]
+  G4 [label="G4: Avoid\nKnown obstacles\nand closures", height=0.51]
+  G6 [label="G6: Achieve\nOff-route user\nrecovered or helped", height=0.51]
+  G10 [label="G10: Achieve\nSafe fire evacuation", height=0.38]
+  G11 [label="G11: Avoid\nHelp lost to a\ndead battery", height=0.51]
+  F1 [label="Achieve\nFire alarm detected", height=0.38]
+  F2 [label="Achieve\nAccessible\nevacuation guidance", height=0.51]
+  F3 [label="Achieve\nAssistance when stairs\ncannot be used", height=0.51]
+  F4 [label="Achieve\nFalse alarm can\nbe cancelled", height=0.51]
+  // Requirements
+  node [shape=polygon, sides=4, skew=0.12, style=filled, fillcolor="palegreen", color="darkgreen", penwidth=2, width=1.5, fixedsize=true]
+  FR6 [label="FR6: Obstacle\nwarnings", height=0.38]
+  FR7 [label="FR7: Blockage\nand detour", height=0.38]
+  FR9 [label="FR9: Off-route\nrecovery", height=0.38]
+  FR10 [label="FR10: Help and\nfall detection", height=0.38]
+  FR14 [label="FR14: Fire alarm\ndetection and\nevacuation mode", height=0.51]
+  FR16 [label="FR16: Low-battery\nalert", height=0.38]
+  r1 [shape=circle, style=filled, fillcolor="gold", color="goldenrod4", label="", width=0.09, fixedsize=true]
+  r1 -> S
+  G4 -> r1 [arrowhead=none]
+  G6 -> r1 [arrowhead=none]
+  G10 -> r1 [arrowhead=none]
+  G11 -> r1 [arrowhead=none]
+  r2 [shape=circle, style=filled, fillcolor="gold", color="goldenrod4", label="", width=0.09, fixedsize=true]
+  r2 -> G4
+  FR6 -> r2 [arrowhead=none]
+  FR7 -> r2 [arrowhead=none]
+  r3 [shape=circle, style=filled, fillcolor="gold", color="goldenrod4", label="", width=0.09, fixedsize=true]
+  r3 -> G6
+  FR9 -> r3 [arrowhead=none]
+  FR10 -> r3 [arrowhead=none]
+  r4 [shape=circle, style=filled, fillcolor="gold", color="goldenrod4", label="", width=0.09, fixedsize=true]
+  r4 -> G10
+  F1 -> r4 [arrowhead=none]
+  F2 -> r4 [arrowhead=none]
+  F3 -> r4 [arrowhead=none]
+  F4 -> r4 [arrowhead=none]
+  FR14 -> F1
+  FR14 -> F2
+  FR14 -> F3
+  FR14 -> F4
+  FR16 -> G11 [minlen=2]
+}

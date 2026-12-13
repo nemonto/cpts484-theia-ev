@@ -1,0 +1,49 @@
+// THEIA non-functional goal model
+// Open in the KAOS modeling editor: https://github.com/OrdinaryHyphen/KAOS-modeling-editor
+strict digraph {
+  graph [rankdir=RL, nodesep=0.1, ranksep=0.17, margin=0.05, pad=0.05]
+  node [fontname="Arial", fontsize=9, margin="0.04,0.03"]
+  edge [arrowsize=0.6]
+
+  // Goals
+  node [shape=polygon, sides=4, skew=0.12, style=filled, fillcolor="palegreen", color="forestgreen", width=1.42, fixedsize=true]
+  Q [label="Maintain\nTHEIA quality\nobjectives", height=0.51]
+  Q1 [label="Maintain\nSafe and efficient\nnavigation", height=0.51]
+  Q2 [label="Maintain\nAccessible and\nadaptable operation", height=0.51]
+  Q3 [label="Maintain\nPrivacy and\ntechnical feasibility", height=0.51]
+  G12 [label="G12: Maintain\nHealth and location\ndata protected", height=0.51]
+  G13 [label="G13: Maintain\nFeatures feasible on\nstandard phones", height=0.51]
+  // Requirements
+  node [shape=polygon, sides=4, skew=0.12, style=filled, fillcolor="palegreen", color="darkgreen", penwidth=2, width=1.5, fixedsize=true]
+  NFR1 [label="NFR1: Safety", height=0.25]
+  NFR2 [label="NFR2: Fast\nnavigation", height=0.38]
+  NFR3 [label="NFR3: Comfortable\nnavigation", height=0.38]
+  NFR4 [label="NFR4: Usability\nfor blind users", height=0.38]
+  NFR5 [label="NFR5: Ubiquity", height=0.25]
+  NFR6 [label="NFR6: Customizability", height=0.25]
+  NFR7 [label="NFR7: Extensibility", height=0.25]
+  NFR8 [label="NFR8: Privacy\nand data protection", height=0.38]
+  NFR9 [label="NFR9: Technical\nfeasibility", height=0.38]
+  r1 [shape=circle, style=filled, fillcolor="gold", color="goldenrod4", label="", width=0.09, fixedsize=true]
+  r1 -> Q
+  Q1 -> r1 [arrowhead=none]
+  Q2 -> r1 [arrowhead=none]
+  Q3 -> r1 [arrowhead=none]
+  r2 [shape=circle, style=filled, fillcolor="gold", color="goldenrod4", label="", width=0.09, fixedsize=true]
+  r2 -> Q1
+  NFR1 -> r2 [arrowhead=none]
+  NFR2 -> r2 [arrowhead=none]
+  NFR3 -> r2 [arrowhead=none]
+  r3 [shape=circle, style=filled, fillcolor="gold", color="goldenrod4", label="", width=0.09, fixedsize=true]
+  r3 -> Q2
+  NFR4 -> r3 [arrowhead=none]
+  NFR5 -> r3 [arrowhead=none]
+  NFR6 -> r3 [arrowhead=none]
+  NFR7 -> r3 [arrowhead=none]
+  r4 [shape=circle, style=filled, fillcolor="gold", color="goldenrod4", label="", width=0.09, fixedsize=true]
+  r4 -> Q3
+  G12 -> r4 [arrowhead=none]
+  G13 -> r4 [arrowhead=none]
+  NFR8 -> G12
+  NFR9 -> G13
+}
