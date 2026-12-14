@@ -25,7 +25,7 @@ The **IDEF0 Diagram Creator**, a free tool made by a classmate (Gage Unruh). The
 - Inputs: the Preliminary Definition, the World Assumptions Masterlist, the Phase II changes, and the instructor's feedback
 - Controls: Project Specifications I and II, the FAQs, the templates, the KAOS Tutorial, the Lesson 9 rules, the deadlines, and phase2rule.md
 - Outputs: the Phase I documents, and the Phase II WRS, Vision, Process Specification, prototype, user manual, demo meeting, and Project Plan
-- Mechanisms: the five members, Discord, GitHub, Google Drive, the AI tools, the KAOS editor, and the IDEF0 tool
+- Mechanisms: the five members, Discord, GitHub, the AI tools, the KAOS editor, and the IDEF0 tool
 
 **A0:**
 - A1 Plan and coordinate

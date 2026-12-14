@@ -97,6 +97,10 @@ Each one starts by loading its preset. The lines in quotes are what the user say
 
 - Camera features (reading signs, describing the scene)
 - The barometer floor check, low-battery warnings, and wearables
-- Asking to text the caretaker after 2 minutes of failed off-route recovery (the help flow covers texting)
+- Guidance along a wall when no beacon is nearby, and asking to text the caretaker after 2 minutes of failed off-route recovery (the help flow covers texting)
+- Retrying texts and calls when there is no signal
+- Hearing a fire alarm with the microphone, going back to the earlier route after "Cancel", and offering a call when there is no exit route
+- The short buzz on "Stop"
+- Creating a PIN, step-length calibration, favorites, and class reminders
 - Real SMS, calls, or a caretaker app
 - Saving settings between sessions

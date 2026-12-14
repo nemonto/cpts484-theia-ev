@@ -264,6 +264,6 @@ Before the meeting:
 After the meeting: post in Discord what worked and what didn't. 4D (traceability), 3 (initial release scope), and 5 (user manual) use that list.
 
 ### 7. Repo + Submission — Zichuo Wang
-- The `Phase II/` folder in the repo, with all the PDFs, the prototype code (or a link to it), and the AI logs.
+- The `Phase II/` folder in the repo, with all the PDFs and the prototype code (or a link to it). The AI logs stay in `docs/phase2/07-ai-log/`.
 - `Phase II/README.md`: a list of the documents, the prototype link and run steps, and links to any cloud docs.
 - Submit the repo URL and the commit hash on Canvas.

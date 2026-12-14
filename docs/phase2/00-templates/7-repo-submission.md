@@ -19,8 +19,7 @@ Phase II/
   5-UserManual.pdf
   6-ScenarioReminder.pdf
   prototype/                   code, or a link in README
-  AI-logs/                     one per member
-docs/phase2/                   drafts, templates, newlist.md, phase2rule.md
+docs/phase2/                   drafts, templates, newlist.md, phase2rule.md, AI logs
 ```
 
 ## README.md

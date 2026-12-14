@@ -9,7 +9,7 @@ traceability. Phase I delivered the issues, the improved requirements and a mock
 KAOS goal models, a process specification, a vision document, and a functional prototype (a mobile
 web app), shown live to the instructor on Dec 11.
 
-**Current phase: Phase II.** The demo meeting is done (Fri, Dec 11). Final submission due **Sun, Dec 13, 2026**.
+**Final Phase II submission: [`Phase II/`](Phase%20II/)** (Sun, Dec 13, 2026). Its README lists every document and how to run the prototype.
 
 ---
 
@@ -38,29 +38,28 @@ Everyone reviews every work product, and everyone attends the demo meeting.
 
 ## Phase II work products
 
-| # | Work product | Share | Owner | File or folder | Status (Dec 12) |
+| # | Work product | Share | Owner | File or folder | Status (Dec 13) |
 |---|---|---|---|---|---|
-| 1 | Final Project Plan: the Phase I plan updated with the Phase II activities, owners and schedule | 10% | Zichuo Wang | [`01-project-plan/`](docs/phase2/01-project-plan/) | v2.0 in place |
-| 2 | Process Specification (IDEF0) of our RE process | 10% | James Zuniga | [`02-process-specification/`](docs/phase2/02-process-specification/) | In place, matched to the demo |
-| 3 | Vision Document: product family and initial release scope | 10% | Young Kim | [`03-vision-document/`](docs/phase2/03-vision-document/) | v1.1 in place, matched to the demo |
-| 4A | WRS §2 Issues | 10% | James Zuniga | [`04-wrs/4A WRS.docx`](docs/phase2/04-wrs/4A%20WRS.docx) | In place, matched to the demo |
-| 4B | WRS §1, §3.1 Goal models + World | 10% | Young Kim | [`04-wrs/4B WRS.docx`](docs/phase2/04-wrs/4B%20WRS.docx) | In place, matched to the demo |
-| 4C | WRS §3.2 Responsibility + Obstacle models + RS | 10% | Austin Aragon | [`04-wrs/4C WRS.md`](docs/phase2/04-wrs/4C%20WRS.md) | In place, matched to the demo |
-| 4D | Functional Requirement Specification + traceability | 10% | Austin Aragon | [`04-wrs/4D WRS.md`](docs/phase2/04-wrs/4D%20WRS.md) | In place, matched to the demo |
-| 5 | Functional Prototype + User Manual v2 | 15% | Justus Jones | [`05-prototype-user-manual/`](docs/phase2/05-prototype-user-manual/) | Prototype shown Dec 11; manual updated Dec 12 |
+| 1 | Final Project Plan: the Phase I plan updated with the Phase II activities, owners and schedule | 10% | Zichuo Wang | [`01-project-plan/`](docs/phase2/01-project-plan/) | v2.0, final |
+| 2 | Process Specification (IDEF0) of our RE process | 10% | James Zuniga | [`02-process-specification/`](docs/phase2/02-process-specification/) | Final |
+| 3 | Vision Document: product family and initial release scope | 10% | Young Kim | [`03-vision-document/`](docs/phase2/03-vision-document/) | v1.1, final |
+| 4A | WRS §2 Issues | 10% | James Zuniga | [`04-wrs/4A WRS.docx`](docs/phase2/04-wrs/4A%20WRS.docx) | Merged into [WRS v2.0](docs/phase2/04-wrs/Team_EV_WRS_Phase2.pdf) |
+| 4B | WRS §1, §3.1 Goal models + World | 10% | Young Kim | [`04-wrs/4B WRS.docx`](docs/phase2/04-wrs/4B%20WRS.docx) | Merged into [WRS v2.0](docs/phase2/04-wrs/Team_EV_WRS_Phase2.pdf) |
+| 4C | WRS §3.2 Responsibility + Obstacle models + RS | 10% | Austin Aragon | [`04-wrs/4C WRS.md`](docs/phase2/04-wrs/4C%20WRS.md) | Merged into [WRS v2.0](docs/phase2/04-wrs/Team_EV_WRS_Phase2.pdf) |
+| 4D | Functional Requirement Specification + traceability | 10% | Austin Aragon | [`04-wrs/4D WRS.md`](docs/phase2/04-wrs/4D%20WRS.md) | Merged into [WRS v2.0](docs/phase2/04-wrs/Team_EV_WRS_Phase2.pdf) |
+| 5 | Functional Prototype + User Manual v2 | 15% | Justus Jones | [`05-prototype-user-manual/`](docs/phase2/05-prototype-user-manual/) | Final: prototype as shown Dec 11, manual updated Dec 12 |
 | 6 | Demo Meeting with the instructor (live, Zoom) | 5% | Justus Jones | [`06-demo-meeting/`](docs/phase2/06-demo-meeting/) | Done Dec 11 |
-| 7 | Repo + Submission | 10% | Zichuo Wang | [`Phase II/`](Phase%20II/), this README | Due Dec 13 |
+| 7 | Repo + Submission | 10% | Zichuo Wang | [`Phase II/`](Phase%20II/), this README | Folder complete |
 
 The folders are in [`docs/phase2/`](docs/phase2/). "Share" is how the team split the work, 20% per member.
 The grade weights in Project Specification II are: plan 10%, process specification 15%, Vision 15%,
 WRS 30%, presentation and prototype 30%.
 
-**AI logs:** every member, in [`docs/phase2/07-ai-log/`](docs/phase2/07-ai-log/), one folder per member.
+**AI use:** the [AI Usage and Teamwork Report](docs/phase2/07-ai-log/Team_EV_AI_Usage_and_Teamwork_Report_Phase2.pdf) covers all members. The logs we have are in [`docs/phase2/07-ai-log/`](docs/phase2/07-ai-log/).
 The checklist for each work product is in [`docs/phase2/00-templates/`](docs/phase2/00-templates/).
 
-**Final submission:** the graded files go in [`Phase II/`](Phase%20II/) by Sun, Dec 13: the PDFs,
-the prototype code, the AI logs, and a README that lists the documents, the prototype run steps,
-and links to any cloud docs. On Canvas, we submit only the repo URL and the commit hash.
+**Final submission:** the graded files are in [`Phase II/`](Phase%20II/): the PDFs, the prototype
+code, the AI report and logs, and a README that lists the documents and the prototype run steps. On Canvas, we submit only the repo URL and the commit hash.
 
 ---
 
@@ -81,7 +80,7 @@ The beacons, falls and the fire alarm are simulated from the tester panel. The v
 
 **Credit:** Justus Jones built the prototype, User Manual v2 and the demo plan (tasks 5 and 6).
 He couldn't attend the demo meeting, so Zichuo Wang presented his work. The files as used in
-the meeting are in [`Demo Meeting/`](Demo%20Meeting/), and they stay as they were. User Manual v2 was
+the meeting are in [`docs/12.11.26 Demo Meeting/`](docs/12.11.26%20Demo%20Meeting/), and they stay as they were. User Manual v2 was
 corrected after the demo, so use the copy in
 [`docs/phase2/05-prototype-user-manual/`](docs/phase2/05-prototype-user-manual/).
 
@@ -121,8 +120,8 @@ and only then into your work.
 | Thu, Dec 10 | Prototype frozen for the demo | Done; two fixes after the freeze |
 | **Fri, Dec 11, 2:20 PM** | **Demo meeting with the instructor** (Zoom, 20 min) | Done |
 | Sat, Dec 12 | Project plan v2.0 (1); User Manual v2 (5), Vision (3), process specification (2) and 4A–4D matched to the demo | Done |
-| Dec 12–13 | WRS merged and its PDF exported; AI logs collected | To do |
-| **Sun, Dec 13** | **Phase II final submission:** the `Phase II/` folder; the repo URL and commit hash on Canvas | To do |
+| Sun, Dec 13 | WRS parts merged into v2.0; Phase II AI report written | Done |
+| **Sun, Dec 13** | **Phase II final submission:** the `Phase II/` folder; the repo URL and commit hash on Canvas | Folder complete |
 
 The full schedule, roles and risks are in the [project plan](docs/phase2/01-project-plan/).
 
@@ -133,9 +132,9 @@ The full schedule, roles and risks are in the [project plan](docs/phase2/01-proj
 ```
 README.md                          # this file: team, work products, schedule, links
 Phase I/                           # final Phase I submission (graded files only)
-Phase II/                          # final Phase II submission (filled in by Sun, Dec 13)
-Demo Meeting/                      # the files as used in the Dec 11 demo: prototype, slides, script, User Manual v2
+Phase II/                          # final Phase II submission: documents, prototype, KAOS models
 docs/
+  12.11.26 Demo Meeting/           # the files as used in the Dec 11 demo: prototype, slides, script, User Manual v2
   phase1/                          # Phase I working files
     01-project-plan/               # D-0 / D-5, versioned
     02-as-is-to-be/                # D-1 slides (.pptx), video link
@@ -149,10 +148,10 @@ docs/
     01-project-plan/               # task 1: project plan v2.0
     02-process-specification/      # task 2: IDEF0 model
     03-vision-document/            # task 3: Vision and Scope document
-    04-wrs/                        # task 4: WRS parts (4A–4D)
+    04-wrs/                        # task 4: WRS parts (4A–4D), KAOS models, and the merged WRS v2.0
     05-prototype-user-manual/      # task 5: prototype code, User Manual v2 (updated after the demo)
     06-demo-meeting/               # task 6: scenario reminder slides, demo script
-    07-ai-log/                     # AI usage logs, one folder per member
+    07-ai-log/                     # AI report, and usage logs, one folder per member
 ```
 
 ---

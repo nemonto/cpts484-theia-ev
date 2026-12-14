@@ -1,0 +1,41 @@
+// Obstacle model 1: off-route recovery or help
+// Open in the KAOS modeling editor: https://github.com/OrdinaryHyphen/KAOS-modeling-editor
+strict digraph {
+  graph [rankdir=RL, nodesep=0.13, ranksep=0.27, margin=0.05, pad=0.05]
+  node [fontname="Arial", fontsize=9, margin="0.04,0.03"]
+  edge [arrowsize=0.6]
+
+  // Obstructed goal
+  node [shape=polygon, sides=4, skew=0.12, style=filled, fillcolor="palegreen", color="forestgreen", width=1.25, fixedsize=true]
+  G [label="G6: Achieve\nOff-route user\nrecovered or helped", height=0.51]
+  // Obstacles
+  node [shape=polygon, sides=4, skew=-0.12, style=filled, fillcolor="lightpink", color="red3", width=1.3, fixedsize=true]
+  O [label="Off-route user\nnot recovered\nor helped", height=0.51]
+  O1 [label="No beacon nearby", height=0.25]
+  O2 [label="Recovery\nnot finished\nwithin 2 minutes", height=0.51]
+  O3 [label="False off-route\nwarning", height=0.38]
+  O4 [label="Fall, and the user\ndoes not respond", height=0.38]
+  O5 [label="Caretaker does\nnot answer within\n2 minutes", height=0.51]
+  O6 [label="No cellular signal", height=0.25]
+  // Requirements that resolve the obstacles
+  node [shape=polygon, sides=4, skew=0.12, style=filled, fillcolor="palegreen", color="darkgreen", penwidth=2, width=2.2, fixedsize=true]
+  R1 [label="FR9 (FS9.3): Tell last confirmed\nlocation, then guide along the\nnearest wall to a beacon", height=0.51]
+  R2 [label="FR9 (FS9.4): Ask whether to text\nthe caretaker the last location", height=0.38]
+  R3 [label="FR9 (FS9.2): Let the user choose\n1 (reroute) or 2 (go back)", height=0.38]
+  R4 [label="FR10 (FS10.3): 30 s countdown,\nthen text the caretaker", height=0.38]
+  R5 [label="FR10 (FS10.5): Offer to call\ncampus police", height=0.38]
+  R6 [label="FR10 (FS10.7): Tell the user,\nretry every 30 s, and send\nwhen service returns", height=0.51]
+  O -> G [color="red3", arrowhead=normaltee]
+  O1 -> O
+  O2 -> O
+  O3 -> O
+  O4 -> O
+  O5 -> O
+  O6 -> O
+  R1 -> O1 [color="forestgreen", arrowhead=normaltee]
+  R2 -> O2 [color="forestgreen", arrowhead=normaltee]
+  R3 -> O3 [color="forestgreen", arrowhead=normaltee]
+  R4 -> O4 [color="forestgreen", arrowhead=normaltee]
+  R5 -> O5 [color="forestgreen", arrowhead=normaltee]
+  R6 -> O6 [color="forestgreen", arrowhead=normaltee]
+}

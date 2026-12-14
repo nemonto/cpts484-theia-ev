@@ -21,7 +21,7 @@ Start from `Team_EV_Project_Plan_Phase1_Final.docx` (v1.2). Keep the Phase I con
   - The KAOS tool won't run. Mitigation: start early, and use screenshots.
   - A member goes quiet. Mitigation: the helper takes over.
   - Documents disagree. Mitigation: everyone follows phase2rule.md.
-- **Tools:** the KAOS modeling editor, the IDEF0 tool, the prototype (a mobile web app on GitHub Pages), GitHub, Discord, Google Drive, and the AI tools.
+- **Tools:** the KAOS modeling editor, the IDEF0 tool, the prototype (a mobile web app on GitHub Pages), GitHub, Discord, and the AI tools.
 - **Schedule:** Nov 29–Dec 6 (decisions and drafts), and Dec 7–13 (demo meeting, final edits). After Dec 13, record what actually happened.
 
 Save it as `1-ProjectPlan.pdf`.

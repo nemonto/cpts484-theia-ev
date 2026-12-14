@@ -1,5 +1,7 @@
 # 4C. Responsibility + Obstacle Models + RS
 
+> This is the working draft of part 4C. The final text is in the merged WRS v2.0, `Team_EV_WRS_Phase2.docx`.
+
 **Owner:** Austin Aragon  
 **Part of:** WRS Phase II, v2.0  
 **Source:** `phase2rule.md`, Phase I WRS Sections 2 and 3
@@ -61,7 +63,7 @@ Use the following agreed agent vocabulary in the functional, safety, and NFR goa
 | phone sensors | Microphone supports voice input and fire-alarm detection; accelerometer/gyroscope support fall detection; barometer supports optional floor confirmation; camera supports on-request sign reading; speaker/vibration support user feedback. |
 | cellular network | Carry the phone's SMS and calls when service is available; unavailable service is handled by the 30 s retry rule. |
 
-The goal-model diagrams are in `4B WRS.docx`, §3.1. Every requirement leaf below has exactly one responsible agent; the stakeholder/world rows are expectations, not additional responsibility assignments. THEIA owns each app-controlled FR/NFR leaf. The KAOS source files (`.dot`, for the KAOS modeling editor) and images are in `kaos-models/`.
+The goal-model diagrams are Figures 1–3 of the merged WRS (`Team_EV_WRS_Phase2.docx`, §3.1.2 and §3.2.2), and the responsibility and obstacle models are Figures 4–7 (§3.2.4 and §3.2.5). Every requirement leaf below has exactly one responsible agent; the stakeholder/world rows are expectations, not additional responsibility assignments. THEIA owns each app-controlled FR/NFR leaf. The KAOS source files (`.dot`, for the KAOS modeling editor) and images are in `kaos-models/`.
 
 ![Responsibility model, part 1](kaos-models/2-responsibility-model-theia.png)
 

@@ -1,8 +1,10 @@
 # 4D. Functional Requirement Specification + Traceability
 
+> This is the working draft of part 4D. The final text is in the merged WRS v2.0, `Team_EV_WRS_Phase2.docx`.
+
 **Owner:** Austin Aragon  
 **Part of:** WRS Phase II, v2.0  
-**Status:** Phase I, 4A issues, and 4B goals/objectives are incorporated. The Dec 11 demo was successful; no additional notes were given. The privacy scope is resolved; evacuation call recipient/confirmation behavior remains to be specified.
+**Status:** Phase I, 4A issues, and 4B goals/objectives are incorporated. The Dec 11 demo was successful; no additional notes were given. The privacy scope is resolved, and FS14.7 specifies whom to call when there is no exit route.
 
 ## 1. New 3.2.3 Functional Requirement Specification
 
@@ -217,7 +219,7 @@ Location sharing follows the required disclaimer: only off-route or help alerts 
 
 ### 3.2 Forward and backward Phase II additions
 
-The Phase II WRS provides the additional problem, goal, and objective chains below. The functional, safety, and NFR goal diagrams are in `4B WRS.docx`, §3.1; 4C's responsibility assignment follows the requirements and safety leaves shown there.
+The Phase II WRS provides the additional problem, goal, and objective chains below. The functional, safety, and NFR goal diagrams are Figures 1–3 of the merged WRS (`Team_EV_WRS_Phase2.docx`, §3.1.2 and §3.2.2); 4C's responsibility assignment follows the requirements and safety leaves shown there.
 
 | Problem | Goal | Objective | Requirements | Issue |
 |---|---|---|---|---|
